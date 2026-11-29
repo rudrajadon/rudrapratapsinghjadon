@@ -2,21 +2,17 @@
 
 Personal portfolio of Rudra Pratap Singh Jadon, AI Engineer.
 
+Live at https://rudrajadon.github.io/rudrapratapsinghjadon/
+
+A hand-written static site: no framework, no build step, no dependencies.
+
 ## Run locally
 
 ```sh
-npm run dev
+npm run dev   # or: python3 -m http.server 4173
 ```
 
 Open http://127.0.0.1:4173.
-
-## Build
-
-```sh
-npm run build
-```
-
-The build writes the production website to `dist/`. Node.js is required for the build. No npm dependencies are needed.
 
 ## Host on GitHub Pages
 
@@ -24,17 +20,13 @@ The build writes the production website to `dist/`. Node.js is required for the 
 2. Under **Build and deployment**, choose **Deploy from a branch**.
 3. Select **main** and **/ (root)**, then save.
 
-The root directory contains the website and its assets. The `.nojekyll` file serves it as a static site.
-
-The default project URL is https://rudrajadon.github.io/rudrapratapsinghjadon/.
-
-To use a custom domain, configure it in **Settings → Pages → Custom domain** and add the DNS records shown by GitHub.
+The `.nojekyll` file serves the root as a plain static site. Pushing to `main` updates the live site.
 
 ## Edit the portfolio
 
-- `index.html` contains the page content.
-- `styles.css` contains the layout, colors, and animations.
-- `main.js` contains the menu and page interactions.
-- `assets/` contains photos, fonts, and the downloadable resume.
+- `index.html` holds all content: hero, numbers, project model cards, experience, lab repos, stack, about and contact.
+- `styles.css` holds the design tokens (top of the file), layout and animation.
+- `main.js` drives the hero neural network, the project visuals, the command menu (Ctrl/⌘ K or `/`) and scroll effects.
+- `assets/` holds photos, self-hosted fonts, the social preview image and the resume PDF.
 
-Push changes to `main` to update the GitHub Pages website after Pages is enabled.
+To replace the resume, overwrite `assets/rudra-jadon-resume.pdf`. If you change the hero photo, regenerate `assets/og-image.png` (1200 × 630) so link previews match.
