@@ -16,7 +16,7 @@ Open http://127.0.0.1:4173.
 
 ## Hosting and routes
 
-The site is deployed on Vercel, which owns the domain rudrajadon.in. Pushing to `main` redeploys it. There is no build step: in Vercel, set Framework to "Other" and leave the build command empty.
+The site is deployed on Vercel (project `rudrapratapsinghjadon`), which owns the domain rudrajadon.in. Pushing to `main` redeploys it. There is no build step: in Vercel, set Framework to "Other" and leave the build command empty.
 
 `vercel.json` routes the project paths:
 
