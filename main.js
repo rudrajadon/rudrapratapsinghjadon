@@ -197,12 +197,20 @@ function whenVisible(el, on, off) {
     { label: 'High', color: 'rgba(230,110,40,0.48)' },
     { label: 'Severe', color: 'rgba(217,71,59,0.52)' },
   ];
-  // Districts that carry monitored wells in the sample, and how their wells trend.
-  const MONITORED = { Gwalior: 'stable', Ratlam: 'stable', Jhabua: 'stable', Vidisha: 'stable', Sagar: 'stable', Chhatarpur: 'stable', Panna: 'unknown', Katni: 'mixed', Jabalpur: 'mixed', Sehore: 'stable' };
+  // Districts that have monitored wells on the live site, and how their sample wells trend.
+  const MONITORED = { Gwalior: 'stable', Indore: 'stressed', Ujjain: 'mixed', Sehore: 'stable', Bhopal: 'mixed', Panna: 'unknown', Jabalpur: 'mixed', Chhatarpur: 'stable', Sagar: 'stable' };
+  const MIX = {
+    stable: [['stable', 0.9], ['watch', 0.96], ['critical', 1]],
+    mixed: [['unknown', 0.3], ['stable', 0.8], ['watch', 0.93], ['critical', 1]],
+    stressed: [['stable', 0.5], ['watch', 0.78], ['critical', 0.94], ['unknown', 1]],
+    unknown: [['unknown', 0.8], ['stable', 1]],
+  };
 
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  let geo, districts = [], outline, wells = [];
+  let geo, districts = [], outline, wells = [], focus = [0, 0];
   let ctx, w, h, s, ox, oy, mode = 'wells', selected = null, played = false, raf = 0, ready = false;
+  // View: fit scale and area come from layout(); zoom and centre (in map units) are the user's view.
+  let fit = 1, area = [0, 0, 0, 0], zoom = 1, baseZoom = 1, cx = 0, cy = 0, drawn = 0, zoomRaf = 0;
   const probe = document.createElement('canvas').getContext('2d');
 
   function toPath(flat) {
@@ -230,15 +238,15 @@ function whenVisible(el, on, off) {
         if (!probe.isPointInPath(d.path, x, y)) continue;
         const far = Math.hypot(x - d.c[0], y - d.c[1]) / Math.max(30, (d.box[2] - d.box[0]) / 2);
         if (rnd() < far * 0.55) continue;
-        const q = rnd();
-        const t = kind === 'unknown' ? (q < 0.8 ? 'unknown' : 'stable')
-          : kind === 'mixed' ? (q < 0.4 ? 'unknown' : q < 0.88 ? 'stable' : q < 0.95 ? 'watch' : 'critical')
-          : (q < 0.9 ? 'stable' : q < 0.96 ? 'watch' : 'critical');
+        const q = rnd(), t = MIX[kind].find(([, edge]) => q < edge)[0];
         wells.push({ x, y, t, d: d.name, id: 'W-' + String(1000 + wells.length).slice(1) });
         made++;
       }
     });
     wells.sort((a, b) => a.x - b.x);
+    // Centre the default view between the middle of the state and the monitored districts.
+    const mx = wells.map((p) => p.x), my = wells.map((p) => p.y);
+    focus = [((Math.min(...mx) + Math.max(...mx)) / 2 + geo.w / 2) / 2, ((Math.min(...my) + Math.max(...my)) / 2 + geo.h / 2) / 2];
     ready = true;
   }
 
@@ -246,18 +254,31 @@ function whenVisible(el, on, off) {
     ({ ctx, w, h } = sizeCanvas(canvas));
     if (!ctx || !geo) return;
     if (w < 560) {
-      // Phones: the panel sits on top and the legend at the bottom, so fit the map between them.
+      // Phones: the panel sits on top and the legend at the bottom, so frame the map between them.
       const top = panel.offsetTop + Math.max(panel.offsetHeight, 138) + 8, bottom = legend.offsetTop - 8;
-      s = Math.min((w - 20) / geo.w, Math.max(60, bottom - top) / geo.h);
-      ox = (w - geo.w * s) / 2; oy = top + (bottom - top - geo.h * s) / 2;
-      return;
+      area = [0, top, w, Math.max(80, bottom - top)];
+      fit = Math.min((w - 20) / geo.w, area[3] / geo.h);
+      baseZoom = 1.3;
+    } else {
+      area = [0, 0, w, h];
+      fit = Math.min((w - 48) / geo.w, (h - 88) / geo.h);
+      baseZoom = 1.35;
     }
-    s = Math.min((w - 48) / geo.w, (h - 88) / geo.h);
-    ox = (w - geo.w * s) / 2; oy = (h - geo.h * s) / 2;
+    if (!played || !cx) { zoom = baseZoom; [cx, cy] = focus; }
+    view();
   }
 
-  function render(n) {
+  function view() {
+    // Keep the centre inside the state so the map never drifts off the card.
+    cx = Math.max(0, Math.min(geo.w, cx)); cy = Math.max(0, Math.min(geo.h, cy));
+    s = fit * zoom;
+    ox = area[0] + area[2] / 2 - cx * s; oy = area[1] + area[3] / 2 - cy * s;
+    canvas.style.touchAction = zoom > baseZoom + 0.01 ? 'none' : 'pan-y';
+  }
+
+  function render(n = drawn) {
     if (!ctx || !ready) return;
+    drawn = n;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -272,8 +293,9 @@ function whenVisible(el, on, off) {
       ctx.lineWidth = 0.8 / s; ctx.strokeStyle = 'rgba(63,74,60,0.55)'; ctx.stroke(dist.path);
     }
     ctx.lineWidth = 1.8 / s; ctx.strokeStyle = '#3f4a3c'; ctx.stroke(outline);
+    let r = 0;
     if (mode === 'wells') {
-      const r = Math.max(2.2, Math.min(3.6, s * 5)) / s;
+      r = Math.max(2.2, Math.min(6, 2.9 * Math.sqrt(zoom))) / s;
       for (let i = 0; i < Math.min(n, wells.length); i++) {
         const p = wells[i], col = TREND[p.t].color;
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
@@ -285,6 +307,16 @@ function whenVisible(el, on, off) {
       }
     }
     ctx.restore();
+    // District names once the map is zoomed in far enough to read them.
+    if (s > 0.95) {
+      ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(241,243,234,0.9)'; ctx.fillStyle = 'rgba(40,50,36,0.85)';
+      for (const dist of districts) {
+        const x = ox + dist.c[0] * s, y = oy + dist.c[1] * s;
+        if (x < 30 || x > w - 30 || y < 10 || y > h - 10) continue;
+        ctx.strokeText(dist.name, x, y); ctx.fillText(dist.name, x, y);
+      }
+    }
   }
 
   function setLegend() {
@@ -317,8 +349,42 @@ function whenVisible(el, on, off) {
       : '<p class="gw-panel-title">District stress</p><p class="gw-panel-sub">Click a district to see its stress level</p>';
   }
 
+  /* zoom buttons and drag to pan */
+  function zoomTo(target) {
+    target = Math.max(1, Math.min(6, target));
+    cancelAnimationFrame(zoomRaf);
+    if (reduceMotion) { zoom = target; view(); render(); return; }
+    const from = zoom, t0 = performance.now();
+    (function tick(now) {
+      const k = Math.min(1, (now - t0) / 220), e = 1 - (1 - k) ** 3;
+      zoom = from + (target - from) * e; view(); render();
+      if (k < 1) zoomRaf = requestAnimationFrame(tick);
+    })(t0);
+  }
+  $$('.gw-zoom button', root).forEach((btn) => btn.addEventListener('click', () => {
+    if (!ready) return;
+    zoomTo(zoom * (btn.dataset.zoom === 'in' ? 1.45 : 1 / 1.45));
+  }));
+
+  let drag = null, dragged = false;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!ready || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    drag = { x: e.clientX, y: e.clientY, cx, cy, id: e.pointerId }; dragged = false;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    if (!dragged) { dragged = true; canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); }
+    cx = drag.cx - dx / s; cy = drag.cy - dy / s; view(); render();
+  });
+  const endDrag = () => { drag = null; canvas.classList.remove('dragging'); };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
   canvas.addEventListener('click', (e) => {
     if (!ready) return;
+    if (dragged) { dragged = false; return; }
     const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left - ox) / s, y = (e.clientY - b.top - oy) / s;
     if (mode === 'stress') { showDistrict(districts.find((d) => probe.isPointInPath(d.path, x, y))); return; }
     let best = null, bd = (14 / s) ** 2;
@@ -335,8 +401,8 @@ function whenVisible(el, on, off) {
   function animate() {
     cancelAnimationFrame(raf);
     if (reduceMotion) { render(wells.length); return; }
-    let drawn = 0;
-    (function step() { drawn += Math.max(3, wells.length / 60); render(drawn); if (drawn < wells.length) raf = requestAnimationFrame(step); })();
+    let n = 0;
+    (function step() { n += Math.max(3, wells.length / 60); render(n); if (n < wells.length) raf = requestAnimationFrame(step); })();
   }
   function start() {
     whenVisible(canvas, () => {
