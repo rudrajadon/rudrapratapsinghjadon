@@ -1,14 +1,42 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/iplwithfriends", "destination": "https://iplwithfriends.in/", "permanent": false },
-    { "source": "/iplwithfriends/:path*", "destination": "https://iplwithfriends.in/:path*", "permanent": false },
-    { "source": "/mpgroundwater", "destination": "/mpgroundwater/", "permanent": true }
+    {
+      "source": "/iplwithfriends",
+      "destination": "https://iplwithfriends.in/",
+      "permanent": false
+    },
+    {
+      "source": "/iplwithfriends/:path*",
+      "destination": "https://iplwithfriends.in/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/mpgroundwater",
+      "destination": "/mpgroundwater/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/mpgroundwater/", "destination": "https://groundwater-madhya-pradesh.vercel.app/mpgroundwater/" },
-    { "source": "/mpgroundwater/:path*", "destination": "https://groundwater-madhya-pradesh.vercel.app/mpgroundwater/:path*" },
-    { "source": "/interviewiq", "destination": "/interviewiq.html" },
-    { "source": "/interviewiq/:path*", "destination": "/interviewiq.html" }
+    {
+      "source": "/mpgroundwater/",
+      "destination": "https://groundwater-madhya-pradesh.vercel.app/mpgroundwater/"
+    },
+    {
+      "source": "/mpgroundwater/:path*/",
+      "destination": "https://groundwater-madhya-pradesh.vercel.app/mpgroundwater/:path*/"
+    },
+    {
+      "source": "/mpgroundwater/:path*",
+      "destination": "https://groundwater-madhya-pradesh.vercel.app/mpgroundwater/:path*"
+    },
+    {
+      "source": "/interviewiq",
+      "destination": "/interviewiq.html"
+    },
+    {
+      "source": "/interviewiq/:path*",
+      "destination": "/interviewiq.html"
+    }
   ]
 }
