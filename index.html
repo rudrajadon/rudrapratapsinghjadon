@@ -32,7 +32,7 @@
     "alumniOf": "Indian Institute of Technology Indore",
     "address": {"@type": "PostalAddress", "addressLocality": "Indore", "addressCountry": "IN"},
     "url": "https://rudrajadon.github.io/rudrapratapsinghjadon/",
-    "sameAs": ["https://github.com/rudrajadon", "https://www.linkedin.com/in/rudrajadon18/"]
+    "sameAs": ["https://github.com/rudrajadon", "https://www.linkedin.com/in/rudrajadon18/", "https://www.instagram.com/rudrajadon18/"]
   }
   </script>
 </head>
@@ -71,6 +71,7 @@
             <a class="btn" href="assets/rudra-jadon-resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
             <a class="icon-link" href="https://github.com/rudrajadon" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
             <a class="icon-link" href="https://www.linkedin.com/in/rudrajadon18/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+            <a class="icon-link" href="https://www.instagram.com/rudrajadon18/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3.7a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
           </div>
         </div>
         <figure class="hero-figure">
@@ -79,7 +80,7 @@
           </div>
           <figcaption class="node-tags" aria-hidden="true">
             <span class="node-tag t1">PyTorch</span>
-            <span class="node-tag t2">Gemini</span>
+            <span class="node-tag t2">PostgreSQL</span>
             <span class="node-tag t3">FastAPI</span>
             <span class="node-tag t4">React</span>
           </figcaption>
@@ -133,10 +134,21 @@
             </table>
             <div class="card-links"><a class="text-link" href="https://github.com/rudrajadon/Groundwater-Madhya-Pradesh" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a></div>
           </div>
-          <div class="card-visual viz-map" aria-hidden="true">
-            <div class="viz-bar"><span>wells.geojson</span><span class="viz-live"><i></i>MP · 1,200+ wells</span></div>
-            <canvas data-wells></canvas>
-            <div class="viz-legend"><span><i class="l-well"></i>observation well</span><span><i class="l-key"></i>key station</span><span class="viz-note">schematic</span></div>
+          <div class="card-visual viz-gw" aria-hidden="true">
+            <div class="gw-top">
+              <div class="gw-brand"><span class="gw-logo">gw</span><div><b>MP Groundwater Monitor</b><small>Real-time forecasting &amp; analysis</small></div></div>
+              <div class="gw-tabs"><button type="button" tabindex="-1" class="on" data-mode="wells">Wells</button><button type="button" tabindex="-1" data-mode="stress">Stress Map</button></div>
+            </div>
+            <div class="gw-map">
+              <canvas data-wells></canvas>
+              <div class="gw-zoom"><button type="button" tabindex="-1" data-zoom="in" aria-label="Zoom in">+</button><button type="button" tabindex="-1" data-zoom="out" aria-label="Zoom out">−</button></div>
+              <div class="gw-panel" data-gw-panel>
+                <p class="gw-panel-title">Select a district or well</p>
+                <p class="gw-panel-sub">Click a well to view its forecast</p>
+              </div>
+              <div class="gw-legend" data-gw-legend></div>
+            </div>
+            <div class="viz-legend"><span>1,200+ wells · 12-month forecasts</span><span class="viz-note">UI recreation · sample data</span></div>
           </div>
         </article>
 
@@ -269,13 +281,11 @@
         </header>
         <ul class="repo-list">
           <li><a href="https://github.com/rudrajadon/Persona-Based-Chat" target="_blank" rel="noopener"><span class="repo-name">Persona-Based-Chat</span><span class="repo-desc">Fine-tuned Llama 2 7B with LoRA and 4-bit quantization for persona-consistent conversations, published on Hugging Face.</span><span class="repo-tags">LLMs · PEFT</span></a></li>
-          <li><a href="https://github.com/rudrajadon/Data-Cleaner-AI" target="_blank" rel="noopener"><span class="repo-name">Data-Cleaner-AI</span><span class="repo-desc">An agent that turns plain-English cleaning instructions into pandas code with Gemini and runs it.</span><span class="repo-tags">Agents · FastAPI</span></a></li>
+          <li><a href="https://github.com/rudrajadon/IPL-with-friends" target="_blank" rel="noopener"><span class="repo-name">IPL-with-friends</span><span class="repo-desc">A real-time multiplayer IPL auction: friends bid live in private rooms, and squads are scored from past player performances. 10,000+ registered users.</span><span class="repo-tags">Real time · Socket.IO</span></a></li>
+          <li><a href="https://github.com/rudrajadon/InterviewIQ" target="_blank" rel="noopener"><span class="repo-name">InterviewIQ</span><span class="repo-desc">AI interview prep: upload a resume and a job description, get a match score, skill gaps and a day-by-day plan.</span><span class="repo-tags">GenAI · MERN</span></a></li>
           <li><a href="https://github.com/rudrajadon/EchoChat" target="_blank" rel="noopener"><span class="repo-name">EchoChat</span><span class="repo-desc">A real-time MERN chat app with online status, image sharing and theming, deployed online.</span><span class="repo-tags">Real time · MERN</span></a></li>
           <li><a href="https://github.com/rudrajadon/Social-Media-App" target="_blank" rel="noopener"><span class="repo-name">Social-Media-App</span><span class="repo-desc">Social Buzz, a full-stack social network on the Next.js App Router with Clerk auth and image posts.</span><span class="repo-tags">Next.js · Clerk</span></a></li>
           <li><a href="https://github.com/rudrajadon/Image-Classifier" target="_blank" rel="noopener"><span class="repo-name">Image-Classifier</span><span class="repo-desc">A CNN in TensorFlow/Keras that tells AI-generated images apart from real ones.</span><span class="repo-tags">Computer vision</span></a></li>
-          <li><a href="https://github.com/rudrajadon/IPL-Auction" target="_blank" rel="noopener"><span class="repo-name">IPL-Auction</span><span class="repo-desc">A mobile take on the auction game, built with React Native and Expo.</span><span class="repo-tags">Mobile · Expo</span></a></li>
-          <li><a href="https://github.com/rudrajadon/TeachMateAI" target="_blank" rel="noopener"><span class="repo-name">TeachMateAI</span><span class="repo-desc">A generative AI project for teaching. Details in the repo.</span><span class="repo-tags">GenAI</span></a></li>
-          <li><a href="https://github.com/rudrajadon/Datagent" target="_blank" rel="noopener"><span class="repo-name">Datagent</span><span class="repo-desc">A generative AI project for working with data. Details in the repo.</span><span class="repo-tags">GenAI</span></a></li>
           <li><a href="https://github.com/rudrajadon/Exploring-Solana" target="_blank" rel="noopener"><span class="repo-name">Exploring-Solana</span><span class="repo-desc">Experiments with Solana Web3.js.</span><span class="repo-tags">Web3</span></a></li>
         </ul>
         <a class="text-link more" href="https://github.com/rudrajadon?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub <span aria-hidden="true">↗</span></a>
@@ -335,6 +345,7 @@
         <ul class="contact-links">
           <li><a href="https://github.com/rudrajadon" target="_blank" rel="noopener">GitHub ↗</a></li>
           <li><a href="https://www.linkedin.com/in/rudrajadon18/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://www.instagram.com/rudrajadon18/" target="_blank" rel="noopener">Instagram ↗</a></li>
           <li><a href="https://codeforces.com/profile/rudrajadon" target="_blank" rel="noopener">Codeforces ↗</a></li>
           <li><a href="https://huggingface.co/rudrajadon18" target="_blank" rel="noopener">Hugging Face ↗</a></li>
         </ul>

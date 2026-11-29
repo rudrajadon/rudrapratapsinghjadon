@@ -179,49 +179,244 @@ function whenVisible(el, on, off) {
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(); }, 150); });
 })();
 
-/* ---------- groundwater wells map (schematic) ---------- */
-(function wellsMap() {
+/* ---------- groundwater monitor (UI recreation, sample data) ---------- */
+(function groundwater() {
   const canvas = $('[data-wells]');
   if (!canvas || !canvas.getContext) return;
-  // Simplified outline of Madhya Pradesh in a 500 x 250 design space.
-  const outline = [38,143,63,128,82,100,119,103,128,83,151,85,170,48,190,34,213,47,224,69,245,65,265,92,296,89,315,109,346,105,364,119,399,115,426,131,456,126,468,148,456,163,470,183,435,192,416,211,383,202,355,218,324,200,290,213,259,192,233,201,217,184,187,194,157,181,128,191,107,170,78,181,68,159,42,162];
-  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const pts = []; for (let i = 0; i < 900; i++) pts.push({ x: 30 + rnd() * 450, y: 25 + rnd() * 200, key: rnd() < 0.08 });
-  let raf = 0, ctx, w, h, path, s, ox, oy, inside = [], played = false;
+  const root = canvas.closest('.viz-gw');
+  const panel = $('[data-gw-panel]', root), legend = $('[data-gw-legend]', root);
+  const TREND = {
+    critical: { label: 'Critical', color: '#d9473b' },
+    watch: { label: 'Watch', color: '#d9a21b' },
+    stable: { label: 'Stable', color: '#3aa655' },
+    unknown: { label: 'Unknown', color: '#9aa3a0' },
+  };
+  const STRESS = [
+    { label: 'Low', color: 'rgba(58,166,85,0.38)' },
+    { label: 'Moderate', color: 'rgba(217,162,27,0.45)' },
+    { label: 'High', color: 'rgba(230,110,40,0.48)' },
+    { label: 'Severe', color: 'rgba(217,71,59,0.52)' },
+  ];
+  // Districts that have monitored wells on the live site, and how their sample wells trend.
+  const MONITORED = { Gwalior: 'stable', Indore: 'stressed', Ujjain: 'mixed', Sehore: 'stable', Bhopal: 'mixed', Panna: 'unknown', Jabalpur: 'mixed', Chhatarpur: 'stable', Sagar: 'stable' };
+  const MIX = {
+    stable: [['stable', 0.9], ['watch', 0.96], ['critical', 1]],
+    mixed: [['unknown', 0.3], ['stable', 0.8], ['watch', 0.93], ['critical', 1]],
+    stressed: [['stable', 0.5], ['watch', 0.78], ['critical', 0.94], ['unknown', 1]],
+    unknown: [['unknown', 0.8], ['stable', 1]],
+  };
 
-  function setup() {
-    ({ ctx, w, h } = sizeCanvas(canvas));
-    if (!ctx) return;
-    s = Math.min((w - 32) / 450, (h - 32) / 195); ox = (w - 450 * s) / 2 - 30 * s; oy = (h - 195 * s) / 2 - 30 * s;
-    path = new Path2D();
-    for (let i = 0; i < outline.length; i += 2) { const X = ox + outline[i] * s, Y = oy + outline[i + 1] * s; i ? path.lineTo(X, Y) : path.moveTo(X, Y); }
-    path.closePath();
-    const probe = document.createElement('canvas').getContext('2d');
-    inside = pts.filter((p) => probe.isPointInPath(path, ox + p.x * s, oy + p.y * s)).sort((a, b) => a.x - b.x);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let geo, districts = [], outline, wells = [], focus = [0, 0];
+  let ctx, w, h, s, ox, oy, mode = 'wells', selected = null, played = false, raf = 0, ready = false;
+  // View: fit scale and area come from layout(); zoom and centre (in map units) are the user's view.
+  let fit = 1, area = [0, 0, 0, 0], zoom = 1, baseZoom = 1, cx = 0, cy = 0, drawn = 0, zoomRaf = 0;
+  const probe = document.createElement('canvas').getContext('2d');
+
+  function toPath(flat) {
+    const p = new Path2D();
+    for (let i = 0; i < flat.length; i += 2) { if (i) p.lineTo(flat[i], flat[i + 1]); else p.moveTo(flat[i], flat[i + 1]); }
+    p.closePath();
+    return p;
   }
-  function render(n) {
+
+  function build(data) {
+    geo = data;
+    outline = new Path2D(); data.outline.forEach((ring) => outline.addPath(toPath(ring)));
+    districts = data.d.map((d) => {
+      const path = new Path2D(); d.r.forEach((ring) => path.addPath(toPath(ring)));
+      const xs = [], ys = [];
+      d.r.forEach((ring) => { for (let i = 0; i < ring.length; i += 2) { xs.push(ring[i]); ys.push(ring[i + 1]); } });
+      return { name: d.n, c: d.c, path, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], stress: [0, 0, 0, 1, 1, 2, 3][(rnd() * 7) | 0] };
+    });
+    // Scatter sample wells inside the monitored districts, denser near each district's centre.
+    districts.forEach((d) => {
+      const kind = MONITORED[d.name]; if (!kind) return;
+      const n = 70 + ((rnd() * 50) | 0); let made = 0, tries = 0;
+      while (made < n && tries++ < n * 30) {
+        const x = d.box[0] + rnd() * (d.box[2] - d.box[0]), y = d.box[1] + rnd() * (d.box[3] - d.box[1]);
+        if (!probe.isPointInPath(d.path, x, y)) continue;
+        const far = Math.hypot(x - d.c[0], y - d.c[1]) / Math.max(30, (d.box[2] - d.box[0]) / 2);
+        if (rnd() < far * 0.55) continue;
+        const q = rnd(), t = MIX[kind].find(([, edge]) => q < edge)[0];
+        wells.push({ x, y, t, d: d.name, id: 'W-' + String(1000 + wells.length).slice(1) });
+        made++;
+      }
+    });
+    wells.sort((a, b) => a.x - b.x);
+    // Centre the default view between the middle of the state and the monitored districts.
+    const mx = wells.map((p) => p.x), my = wells.map((p) => p.y);
+    focus = [((Math.min(...mx) + Math.max(...mx)) / 2 + geo.w / 2) / 2, ((Math.min(...my) + Math.max(...my)) / 2 + geo.h / 2) / 2];
+    ready = true;
+  }
+
+  function layout() {
+    ({ ctx, w, h } = sizeCanvas(canvas));
+    if (!ctx || !geo) return;
+    if (w < 560) {
+      // Phones: the panel sits on top and the legend at the bottom, so frame the map between them.
+      const top = panel.offsetTop + Math.max(panel.offsetHeight, 138) + 8, bottom = legend.offsetTop - 8;
+      area = [0, top, w, Math.max(80, bottom - top)];
+      fit = Math.min((w - 20) / geo.w, area[3] / geo.h);
+      baseZoom = 1.3;
+    } else {
+      area = [0, 0, w, h];
+      fit = Math.min((w - 48) / geo.w, (h - 88) / geo.h);
+      baseZoom = 1.35;
+    }
+    if (!played || !cx) { zoom = baseZoom; [cx, cy] = focus; }
+    view();
+  }
+
+  function view() {
+    // Keep the centre inside the state so the map never drifts off the card.
+    cx = Math.max(0, Math.min(geo.w, cx)); cy = Math.max(0, Math.min(geo.h, cy));
+    s = fit * zoom;
+    ox = area[0] + area[2] / 2 - cx * s; oy = area[1] + area[3] / 2 - cy * s;
+    canvas.style.touchAction = zoom > baseZoom + 0.01 ? 'none' : 'pan-y';
+  }
+
+  function render(n = drawn) {
+    if (!ctx || !ready) return;
+    drawn = n;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(31,66,9,0.06)'; ctx.lineWidth = 1;
-    for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    ctx.fillStyle = 'rgba(182,242,76,0.35)'; ctx.fill(path);
-    ctx.strokeStyle = '#121b0e'; ctx.lineWidth = 1.4; ctx.stroke(path);
-    for (let i = 0; i < Math.min(n, inside.length); i++) {
-      const p = inside[i], X = ox + p.x * s, Y = oy + p.y * s;
-      ctx.beginPath(); ctx.arc(X, Y, p.key ? 3.2 : 1.6, 0, Math.PI * 2);
-      ctx.fillStyle = p.key ? '#1f4209' : 'rgba(21,122,110,0.85)'; ctx.fill();
-      if (p.key) { ctx.beginPath(); ctx.arc(X, Y, 6.5, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(31,66,9,0.5)'; ctx.lineWidth = 1; ctx.stroke(); }
+    ctx.fillStyle = '#f1f3ea'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(120,130,110,0.16)'; ctx.lineWidth = 1;
+    for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(0, h * (i / 9) + 8); ctx.bezierCurveTo(w * .3, h * (i / 9) - 30, w * .6, h * (i / 9) + 40, w, h * (i / 9) - 6); ctx.stroke(); }
+    ctx.save();
+    ctx.translate(ox, oy); ctx.scale(s, s);
+    ctx.fillStyle = '#e3edd2'; ctx.fill(outline);
+    for (const dist of districts) {
+      if (mode === 'stress') { ctx.fillStyle = STRESS[dist.stress].color; ctx.fill(dist.path); }
+      ctx.lineWidth = 0.8 / s; ctx.strokeStyle = 'rgba(63,74,60,0.55)'; ctx.stroke(dist.path);
+    }
+    ctx.lineWidth = 1.8 / s; ctx.strokeStyle = '#3f4a3c'; ctx.stroke(outline);
+    let r = 0;
+    if (mode === 'wells') {
+      r = Math.max(2.2, Math.min(6, 2.9 * Math.sqrt(zoom))) / s;
+      for (let i = 0; i < Math.min(n, wells.length); i++) {
+        const p = wells[i], col = TREND[p.t].color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = col + '40'; ctx.fill(); ctx.lineWidth = 1.1 / s; ctx.strokeStyle = col; ctx.stroke();
+      }
+      if (selected) {
+        ctx.beginPath(); ctx.arc(selected.x, selected.y, r + 5 / s, 0, Math.PI * 2); ctx.lineWidth = 2 / s; ctx.strokeStyle = '#8c968a'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(selected.x, selected.y, r + 9 / s, 0, Math.PI * 2); ctx.lineWidth = 4 / s; ctx.strokeStyle = 'rgba(182,242,76,0.75)'; ctx.stroke();
+      }
+    }
+    ctx.restore();
+    // District names once the map is zoomed in far enough to read them.
+    if (s > 0.95) {
+      ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(241,243,234,0.9)'; ctx.fillStyle = 'rgba(40,50,36,0.85)';
+      for (const dist of districts) {
+        const x = ox + dist.c[0] * s, y = oy + dist.c[1] * s;
+        if (x < 30 || x > w - 30 || y < 10 || y > h - 10) continue;
+        ctx.strokeText(dist.name, x, y); ctx.fillText(dist.name, x, y);
+      }
     }
   }
+
+  function setLegend() {
+    legend.innerHTML = mode === 'wells'
+      ? '<b>Trend</b>' + Object.values(TREND).map((t) => `<span><i style="color:${t.color}"></i>${t.label}</span>`).join('')
+      : '<b>Stress</b>' + STRESS.map((t) => `<span><i class="sq" style="color:${t.color.replace(/[\d.]+\)$/, '0.9)')}"></i>${t.label}</span>`).join('');
+  }
+
+  function forecastSvg(p) {
+    let k = parseInt(p.id.slice(2), 10) + 3; const r2 = () => (k = (k * 48271) % 2147483647) / 2147483647;
+    const drift = p.t === 'critical' ? 0.9 : p.t === 'watch' ? 0.45 : p.t === 'stable' ? 0.05 : 0.2;
+    const pts = []; let v = 8 + r2() * 4;
+    for (let m = 0; m < 24; m++) { v += drift * 0.18 + Math.sin((m / 12) * Math.PI * 2 + 1) * 0.55 + (r2() - .5) * 0.4; pts.push(v); }
+    const min = Math.min(...pts) - .5, max = Math.max(...pts) + .5;
+    const X = (i) => (i / 23) * 200, Y = (v2) => 4 + ((v2 - min) / (max - min)) * 48;
+    const hist = pts.slice(0, 13).map((v2, i) => `${X(i).toFixed(1)},${Y(v2).toFixed(1)}`).join(' ');
+    const fc = pts.slice(12).map((v2, i) => `${X(i + 12).toFixed(1)},${Y(v2).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 200 56" preserveAspectRatio="none"><line x1="${X(12)}" y1="0" x2="${X(12)}" y2="56" stroke="#c9d3bb" stroke-dasharray="3 3"/><polyline points="${hist}" fill="none" stroke="#3f4a3c" stroke-width="1.6"/><polyline points="${fc}" fill="none" stroke="${TREND[p.t].color}" stroke-width="2" stroke-dasharray="4 3"/></svg>`;
+  }
+
+  function showWell(p) {
+    selected = p;
+    if (!p) { panel.innerHTML = '<p class="gw-panel-title">Select a district or well</p><p class="gw-panel-sub">Click a well to view its forecast</p>'; return; }
+    const t = TREND[p.t];
+    panel.innerHTML = `<p class="gw-panel-title">Well ${p.id}</p><p class="gw-panel-sub">${p.d} district</p><span class="gw-pill" style="color:${t.color};background:${t.color}22">${t.label}</span>${forecastSvg(p)}<div class="gw-meta"><span>past 12 mo</span><span>forecast</span></div>`;
+  }
+  function showDistrict(dist) {
+    panel.innerHTML = dist
+      ? `<p class="gw-panel-title">${dist.name}</p><p class="gw-panel-sub">Stress: ${STRESS[dist.stress].label.toLowerCase()}</p>`
+      : '<p class="gw-panel-title">District stress</p><p class="gw-panel-sub">Click a district to see its stress level</p>';
+  }
+
+  /* zoom buttons and drag to pan */
+  function zoomTo(target) {
+    target = Math.max(1, Math.min(6, target));
+    cancelAnimationFrame(zoomRaf);
+    if (reduceMotion) { zoom = target; view(); render(); return; }
+    const from = zoom, t0 = performance.now();
+    (function tick(now) {
+      const k = Math.min(1, (now - t0) / 220), e = 1 - (1 - k) ** 3;
+      zoom = from + (target - from) * e; view(); render();
+      if (k < 1) zoomRaf = requestAnimationFrame(tick);
+    })(t0);
+  }
+  $$('.gw-zoom button', root).forEach((btn) => btn.addEventListener('click', () => {
+    if (!ready) return;
+    zoomTo(zoom * (btn.dataset.zoom === 'in' ? 1.45 : 1 / 1.45));
+  }));
+
+  let drag = null, dragged = false;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!ready || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    drag = { x: e.clientX, y: e.clientY, cx, cy, id: e.pointerId }; dragged = false;
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    if (!dragged) { dragged = true; canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); }
+    cx = drag.cx - dx / s; cy = drag.cy - dy / s; view(); render();
+  });
+  const endDrag = () => { drag = null; canvas.classList.remove('dragging'); };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
+  canvas.addEventListener('click', (e) => {
+    if (!ready) return;
+    if (dragged) { dragged = false; return; }
+    const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left - ox) / s, y = (e.clientY - b.top - oy) / s;
+    if (mode === 'stress') { showDistrict(districts.find((d) => probe.isPointInPath(d.path, x, y))); return; }
+    let best = null, bd = (14 / s) ** 2;
+    for (const p of wells) { const dx = p.x - x, dy = p.y - y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = p; } }
+    showWell(best); render(wells.length);
+  });
+  $$('.gw-tabs button', root).forEach((btn) => btn.addEventListener('click', () => {
+    mode = btn.dataset.mode;
+    $$('.gw-tabs button', root).forEach((o) => o.classList.toggle('on', o === btn));
+    if (mode === 'stress') showDistrict(null); else showWell(selected);
+    setLegend(); render(wells.length);
+  }));
+
   function animate() {
     cancelAnimationFrame(raf);
-    if (reduceMotion) { render(inside.length); return; }
-    let drawn = 0;
-    (function step() { drawn += Math.max(2, inside.length / 70); render(drawn); if (drawn < inside.length) raf = requestAnimationFrame(step); })();
+    if (reduceMotion) { render(wells.length); return; }
+    let n = 0;
+    (function step() { n += Math.max(3, wells.length / 60); render(n); if (n < wells.length) raf = requestAnimationFrame(step); })();
   }
-  setup(); if (!ctx) return; render(0);
-  whenVisible(canvas, () => { if (!played) { played = true; animate(); } });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { setup(); render(played ? inside.length : 0); }, 150); });
+  function start() {
+    whenVisible(canvas, () => {
+      if (played) return; played = true; animate();
+      setTimeout(() => {
+        if (!selected && mode === 'wells') { showWell(wells.find((p) => p.t === 'watch' && p.d === 'Sagar') || wells.find((p) => p.t === 'watch') || wells[0]); render(wells.length); }
+      }, reduceMotion ? 0 : 1600);
+    });
+  }
+  setLegend();
+  const load = window.MP_GEO ? Promise.resolve(window.MP_GEO) : fetch('assets/mp-geo.json').then((res) => res.json());
+  load.then((data) => { build(data); layout(); render(0); start(); })
+    .catch(() => { panel.innerHTML = '<p class="gw-panel-sub">Map data could not load.</p>'; });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); render(played ? wells.length : 0); }, 150); });
 })();
 
 /* ---------- InterviewIQ sample score ---------- */
@@ -313,6 +508,7 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', copyEmail));
     { label: 'Open resume (PDF)', hint: 'file', run: open('assets/rudra-jadon-resume.pdf') },
     { label: 'GitHub', hint: 'github.com/rudrajadon', run: open('https://github.com/rudrajadon') },
     { label: 'LinkedIn', hint: 'linkedin', run: open('https://www.linkedin.com/in/rudrajadon18/') },
+    { label: 'Instagram', hint: '@rudrajadon18', run: open('https://www.instagram.com/rudrajadon18/') },
     { label: 'Groundwater Forecasting repo', hint: 'repo', run: open('https://github.com/rudrajadon/Groundwater-Madhya-Pradesh') },
     { label: 'InterviewIQ repo', hint: 'repo', run: open('https://github.com/rudrajadon/InterviewIQ') },
     { label: 'IPL with Friends repo', hint: 'repo', run: open('https://github.com/rudrajadon/IPL-with-friends') },
