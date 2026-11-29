@@ -302,7 +302,7 @@ function whenVisible(el, on, off) {
         ctx.fillStyle = col + '40'; ctx.fill(); ctx.lineWidth = 1.1 / s; ctx.strokeStyle = col; ctx.stroke();
       }
       if (selected) {
-        ctx.beginPath(); ctx.arc(selected.x, selected.y, r + 5 / s, 0, Math.PI * 2); ctx.lineWidth = 2 / s; ctx.strokeStyle = '#121b0e'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(selected.x, selected.y, r + 5 / s, 0, Math.PI * 2); ctx.lineWidth = 2 / s; ctx.strokeStyle = '#8c968a'; ctx.stroke();
         ctx.beginPath(); ctx.arc(selected.x, selected.y, r + 9 / s, 0, Math.PI * 2); ctx.lineWidth = 4 / s; ctx.strokeStyle = 'rgba(182,242,76,0.75)'; ctx.stroke();
       }
     }
@@ -508,6 +508,7 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', copyEmail));
     { label: 'Open resume (PDF)', hint: 'file', run: open('assets/rudra-jadon-resume.pdf') },
     { label: 'GitHub', hint: 'github.com/rudrajadon', run: open('https://github.com/rudrajadon') },
     { label: 'LinkedIn', hint: 'linkedin', run: open('https://www.linkedin.com/in/rudrajadon18/') },
+    { label: 'Instagram', hint: '@rudrajadon18', run: open('https://www.instagram.com/rudrajadon18/') },
     { label: 'Groundwater Forecasting repo', hint: 'repo', run: open('https://github.com/rudrajadon/Groundwater-Madhya-Pradesh') },
     { label: 'InterviewIQ repo', hint: 'repo', run: open('https://github.com/rudrajadon/InterviewIQ') },
     { label: 'IPL with Friends repo', hint: 'repo', run: open('https://github.com/rudrajadon/IPL-with-friends') },
