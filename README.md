@@ -2,7 +2,7 @@
 
 Personal portfolio of Rudra Pratap Singh Jadon, AI Engineer.
 
-Live at https://rudrajadon.github.io/rudrapratapsinghjadon/
+Live at https://rudrajadon.in/
 
 A hand-written static site: no framework, no build step, no dependencies.
 
@@ -14,13 +14,20 @@ npm run dev   # or: python3 -m http.server 4173
 
 Open http://127.0.0.1:4173.
 
-## Host on GitHub Pages
+## Hosting and routes
 
-1. Open this repository's **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select **main** and **/ (root)**, then save.
+The site is deployed on Vercel, which owns the domain rudrajadon.in. Pushing to `main` redeploys it. There is no build step: in Vercel, set Framework to "Other" and leave the build command empty.
 
-The `.nojekyll` file serves the root as a plain static site. Pushing to `main` updates the live site.
+`vercel.json` routes the project paths:
+
+| Path | Goes to |
+| --- | --- |
+| `/` | this portfolio |
+| `/mpgroundwater/` | proxied to the groundwater app on Vercel (`groundwater-madhya-pradesh.vercel.app`, built with `basePath: '/mpgroundwater'`) |
+| `/iplwithfriends` | redirects to https://iplwithfriends.in (its sign-in is tied to that domain) |
+| `/interviewiq` | `interviewiq.html`, a placeholder until InterviewIQ is deployed |
+
+DNS at GoDaddy: `A @ 216.198.79.1` and `CNAME www e53058420ea95de6.vercel-dns-017.com`.
 
 ## Edit the portfolio
 
