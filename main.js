@@ -258,11 +258,11 @@ function whenVisible(el, on, off) {
       const top = panel.offsetTop + Math.max(panel.offsetHeight, 138) + 8, bottom = legend.offsetTop - 8;
       area = [0, top, w, Math.max(80, bottom - top)];
       fit = Math.min((w - 20) / geo.w, area[3] / geo.h);
-      baseZoom = 1.3;
+      baseZoom = 1;
     } else {
       area = [0, 0, w, h];
       fit = Math.min((w - 48) / geo.w, (h - 88) / geo.h);
-      baseZoom = 1.35;
+      baseZoom = 1;
     }
     if (!played || !cx) { zoom = baseZoom; [cx, cy] = focus; }
     view();
