@@ -79,7 +79,7 @@
           </div>
           <figcaption class="node-tags" aria-hidden="true">
             <span class="node-tag t1">PyTorch</span>
-            <span class="node-tag t2">Gemini</span>
+            <span class="node-tag t2">PostgreSQL</span>
             <span class="node-tag t3">FastAPI</span>
             <span class="node-tag t4">React</span>
           </figcaption>
@@ -133,10 +133,21 @@
             </table>
             <div class="card-links"><a class="text-link" href="https://github.com/rudrajadon/Groundwater-Madhya-Pradesh" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a></div>
           </div>
-          <div class="card-visual viz-map" aria-hidden="true">
-            <div class="viz-bar"><span>wells.geojson</span><span class="viz-live"><i></i>MP · 1,200+ wells</span></div>
-            <canvas data-wells></canvas>
-            <div class="viz-legend"><span><i class="l-well"></i>observation well</span><span><i class="l-key"></i>key station</span><span class="viz-note">schematic</span></div>
+          <div class="card-visual viz-gw" aria-hidden="true">
+            <div class="gw-top">
+              <div class="gw-brand"><span class="gw-logo">gw</span><div><b>MP Groundwater Monitor</b><small>Real-time forecasting &amp; analysis</small></div></div>
+              <div class="gw-tabs"><button type="button" tabindex="-1" class="on" data-mode="wells">Wells</button><button type="button" tabindex="-1" data-mode="stress">Stress Map</button></div>
+            </div>
+            <div class="gw-map">
+              <canvas data-wells></canvas>
+              <div class="gw-zoom"><span>+</span><span>−</span></div>
+              <div class="gw-panel" data-gw-panel>
+                <p class="gw-panel-title">Select a district or well</p>
+                <p class="gw-panel-sub">Click a well to view its forecast</p>
+              </div>
+              <div class="gw-legend" data-gw-legend></div>
+            </div>
+            <div class="viz-legend"><span>1,200+ wells · 12-month forecasts</span><span class="viz-note">UI recreation · sample data</span></div>
           </div>
         </article>
 
@@ -304,7 +315,12 @@
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <div class="about-photo">
-          <img loading="lazy" src="assets/rudra-studio-800.webp" width="765" height="1024" alt="Portrait of Rudra">
+          <img loading="lazy" src="assets/rudra-about.webp" width="768" height="1024" alt="Headshot of Rudra smiling">
+          <dl class="about-tag" aria-hidden="true">
+            <div><dt>subject</dt><dd>rudra p. s. jadon</dd></div>
+            <div><dt>role</dt><dd>ai engineer</dd></div>
+            <div><dt>base</dt><dd>indore, in</dd></div>
+          </dl>
         </div>
         <div class="about-copy">
           <p class="eyebrow"><span>05 / about</span> README.md</p>
