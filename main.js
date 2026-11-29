@@ -185,8 +185,6 @@ function whenVisible(el, on, off) {
   if (!canvas || !canvas.getContext) return;
   const root = canvas.closest('.viz-gw');
   const panel = $('[data-gw-panel]', root), legend = $('[data-gw-legend]', root);
-  // Simplified outline of Madhya Pradesh in a 500 x 250 design space.
-  const outline = [38,143,63,128,82,100,119,103,128,83,151,85,170,48,190,34,213,47,224,69,245,65,265,92,296,89,315,109,346,105,364,119,399,115,426,131,456,126,468,148,456,163,470,183,435,192,416,211,383,202,355,218,324,200,290,213,259,192,233,201,217,184,187,194,157,181,128,191,107,170,78,181,68,159,42,162];
   const TREND = {
     critical: { label: 'Critical', color: '#d9473b' },
     watch: { label: 'Watch', color: '#d9a21b' },
@@ -194,105 +192,99 @@ function whenVisible(el, on, off) {
     unknown: { label: 'Unknown', color: '#9aa3a0' },
   };
   const STRESS = [
-    { label: 'Low', color: 'rgba(58,166,85,0.35)' },
-    { label: 'Moderate', color: 'rgba(217,162,27,0.42)' },
-    { label: 'High', color: 'rgba(230,110,40,0.45)' },
-    { label: 'Severe', color: 'rgba(217,71,59,0.5)' },
+    { label: 'Low', color: 'rgba(58,166,85,0.38)' },
+    { label: 'Moderate', color: 'rgba(217,162,27,0.45)' },
+    { label: 'High', color: 'rgba(230,110,40,0.48)' },
+    { label: 'Severe', color: 'rgba(217,71,59,0.52)' },
   ];
+  // Districts that carry monitored wells in the sample, and how their wells trend.
+  const MONITORED = { Gwalior: 'stable', Ratlam: 'stable', Jhabua: 'stable', Vidisha: 'stable', Sagar: 'stable', Chhatarpur: 'stable', Panna: 'unknown', Katni: 'mixed', Jabalpur: 'mixed', Sehore: 'stable' };
+
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
+  let geo, districts = [], outline, wells = [];
+  let ctx, w, h, s, ox, oy, mode = 'wells', selected = null, played = false, raf = 0, ready = false;
+  const probe = document.createElement('canvas').getContext('2d');
 
-  // District seeds (Voronoi cells inside the outline) and well clusters.
-  const districts = [];
-  for (let i = 0; i < 46; i++) districts.push({ x: 40 + rnd() * 430, y: 40 + rnd() * 175, stress: [0, 0, 0, 1, 1, 2, 3][(rnd() * 7) | 0] });
-  const clusters = [
-    { x: 150, y: 60, n: 70, mix: 'stable' }, { x: 205, y: 100, n: 120, mix: 'stable' }, { x: 255, y: 105, n: 70, mix: 'stable' },
-    { x: 280, y: 125, n: 80, mix: 'unknown' }, { x: 118, y: 135, n: 70, mix: 'stable' }, { x: 62, y: 158, n: 90, mix: 'stable' },
-    { x: 215, y: 150, n: 85, mix: 'stable' }, { x: 300, y: 175, n: 55, mix: 'mixed' }, { x: 142, y: 160, n: 30, mix: 'stable' },
-  ];
-  const wells = [];
-  clusters.forEach((c) => {
-    for (let i = 0; i < c.n; i++) {
-      const r = rnd();
-      let t = c.mix === 'unknown' ? (r < 0.75 ? 'unknown' : 'stable') : c.mix === 'mixed' ? (r < 0.45 ? 'unknown' : r < 0.9 ? 'stable' : 'watch') : (r < 0.9 ? 'stable' : r < 0.95 ? 'watch' : 'critical');
-      wells.push({ x: c.x + gauss() * 26, y: c.y + gauss() * 20, t, id: 'W-' + String(1000 + wells.length).slice(1) });
-    }
-  });
+  function toPath(flat) {
+    const p = new Path2D();
+    for (let i = 0; i < flat.length; i += 2) { if (i) p.lineTo(flat[i], flat[i + 1]); else p.moveTo(flat[i], flat[i + 1]); }
+    p.closePath();
+    return p;
+  }
 
-  let ctx, w, h, s, ox, oy, path, cellCanvas, mode = 'wells', selected = null, inside = [], played = false, raf = 0;
-  const toX = (x) => ox + x * s, toY = (y) => oy + y * s;
+  function build(data) {
+    geo = data;
+    outline = new Path2D(); data.outline.forEach((ring) => outline.addPath(toPath(ring)));
+    districts = data.d.map((d) => {
+      const path = new Path2D(); d.r.forEach((ring) => path.addPath(toPath(ring)));
+      const xs = [], ys = [];
+      d.r.forEach((ring) => { for (let i = 0; i < ring.length; i += 2) { xs.push(ring[i]); ys.push(ring[i + 1]); } });
+      return { name: d.n, c: d.c, path, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], stress: [0, 0, 0, 1, 1, 2, 3][(rnd() * 7) | 0] };
+    });
+    // Scatter sample wells inside the monitored districts, denser near each district's centre.
+    districts.forEach((d) => {
+      const kind = MONITORED[d.name]; if (!kind) return;
+      const n = 70 + ((rnd() * 50) | 0); let made = 0, tries = 0;
+      while (made < n && tries++ < n * 30) {
+        const x = d.box[0] + rnd() * (d.box[2] - d.box[0]), y = d.box[1] + rnd() * (d.box[3] - d.box[1]);
+        if (!probe.isPointInPath(d.path, x, y)) continue;
+        const far = Math.hypot(x - d.c[0], y - d.c[1]) / Math.max(30, (d.box[2] - d.box[0]) / 2);
+        if (rnd() < far * 0.55) continue;
+        const q = rnd();
+        const t = kind === 'unknown' ? (q < 0.8 ? 'unknown' : 'stable')
+          : kind === 'mixed' ? (q < 0.4 ? 'unknown' : q < 0.88 ? 'stable' : q < 0.95 ? 'watch' : 'critical')
+          : (q < 0.9 ? 'stable' : q < 0.96 ? 'watch' : 'critical');
+        wells.push({ x, y, t, d: d.name, id: 'W-' + String(1000 + wells.length).slice(1) });
+        made++;
+      }
+    });
+    wells.sort((a, b) => a.x - b.x);
+    ready = true;
+  }
 
-  function setup() {
+  function layout() {
     ({ ctx, w, h } = sizeCanvas(canvas));
-    if (!ctx) return;
-    s = Math.min((w - 40) / 440, (h - 40) / 190); ox = (w - 440 * s) / 2 - 34 * s; oy = (h - 190 * s) / 2 - 30 * s;
-    if (w < 420) ox -= 10;
-    path = new Path2D();
-    for (let i = 0; i < outline.length; i += 2) { const X = toX(outline[i]), Y = toY(outline[i + 1]); i ? path.lineTo(X, Y) : path.moveTo(X, Y); }
-    path.closePath();
-    const probe = document.createElement('canvas').getContext('2d');
-    inside = wells.filter((p) => probe.isPointInPath(path, toX(p.x), toY(p.y))).sort((a, b) => a.x - b.x);
-    buildCells();
-  }
-
-  // Rasterise district cells once: nearest seed per pixel, edges where the owner changes.
-  function buildCells() {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    const cw = Math.ceil(w), ch = Math.ceil(h);
-    cellCanvas = document.createElement('canvas'); cellCanvas.width = cw; cellCanvas.height = ch;
-    const c2 = cellCanvas.getContext('2d');
-    const img = c2.createImageData(cw, ch);
-    const own = new Int16Array(cw * ch);
-    const pts = districts.map((p) => [toX(p.x), toY(p.y)]);
-    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
-      let best = 0, bd = 1e9;
-      for (let k = 0; k < pts.length; k++) { const dx = x - pts[k][0], dy = y - pts[k][1], dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = k; } }
-      own[y * cw + x] = best;
+    if (!ctx || !geo) return;
+    if (w < 560) {
+      // Phones: the panel sits on top and the legend at the bottom, so fit the map between them.
+      const top = panel.offsetTop + Math.max(panel.offsetHeight, 138) + 8, bottom = legend.offsetTop - 8;
+      s = Math.min((w - 20) / geo.w, Math.max(60, bottom - top) / geo.h);
+      ox = (w - geo.w * s) / 2; oy = top + (bottom - top - geo.h * s) / 2;
+      return;
     }
-    for (let y = 1; y < ch; y++) for (let x = 1; x < cw; x++) {
-      const i = y * cw + x;
-      if (own[i] !== own[i - 1] || own[i] !== own[i - cw]) { img.data[i * 4] = 70; img.data[i * 4 + 1] = 78; img.data[i * 4 + 2] = 72; img.data[i * 4 + 3] = 150; }
-    }
-    c2.putImageData(img, 0, 0);
-    cellCanvas.own = own; cellCanvas.cw = cw; void d;
+    s = Math.min((w - 48) / geo.w, (h - 88) / geo.h);
+    ox = (w - geo.w * s) / 2; oy = (h - geo.h * s) / 2;
   }
-
-  function stressLayer() {
-    const cw = cellCanvas.cw, ch = cellCanvas.height, own = cellCanvas.own;
-    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
-    const c2 = c.getContext('2d'); const img = c2.createImageData(cw, ch);
-    const cols = STRESS.map((st) => st.color.match(/[\d.]+/g).map(Number));
-    for (let i = 0; i < own.length; i++) { const col = cols[districts[own[i]].stress]; img.data[i * 4] = col[0]; img.data[i * 4 + 1] = col[1]; img.data[i * 4 + 2] = col[2]; img.data[i * 4 + 3] = col[3] * 255; }
-    c2.putImageData(img, 0, 0);
-    return c;
-  }
-  let stressCache = null;
 
   function render(n) {
+    if (!ctx || !ready) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    // neighbouring states and a few faint "roads"
     ctx.fillStyle = '#f1f3ea'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(120,130,110,0.18)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(120,130,110,0.16)'; ctx.lineWidth = 1;
     for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(0, h * (i / 9) + 8); ctx.bezierCurveTo(w * .3, h * (i / 9) - 30, w * .6, h * (i / 9) + 40, w, h * (i / 9) - 6); ctx.stroke(); }
-    ctx.save(); ctx.clip(path);
-    ctx.fillStyle = '#e3edd2'; ctx.fillRect(0, 0, w, h);
-    if (mode === 'stress') { stressCache = stressCache || stressLayer(); ctx.drawImage(stressCache, 0, 0, w, h); }
-    ctx.drawImage(cellCanvas, 0, 0, w, h);
-    ctx.restore();
-    ctx.strokeStyle = '#3f4a3c'; ctx.lineWidth = 1.6; ctx.stroke(path);
+    ctx.save();
+    ctx.translate(ox, oy); ctx.scale(s, s);
+    ctx.fillStyle = '#e3edd2'; ctx.fill(outline);
+    for (const dist of districts) {
+      if (mode === 'stress') { ctx.fillStyle = STRESS[dist.stress].color; ctx.fill(dist.path); }
+      ctx.lineWidth = 0.8 / s; ctx.strokeStyle = 'rgba(63,74,60,0.55)'; ctx.stroke(dist.path);
+    }
+    ctx.lineWidth = 1.8 / s; ctx.strokeStyle = '#3f4a3c'; ctx.stroke(outline);
     if (mode === 'wells') {
-      const r = Math.max(2.4, s * 2.1);
-      for (let i = 0; i < Math.min(n, inside.length); i++) {
-        const p = inside[i], col = TREND[p.t].color, X = toX(p.x), Y = toY(p.y);
-        ctx.beginPath(); ctx.arc(X, Y, r, 0, Math.PI * 2);
-        ctx.fillStyle = col + '40'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = col; ctx.stroke();
+      const r = Math.max(2.2, Math.min(3.6, s * 5)) / s;
+      for (let i = 0; i < Math.min(n, wells.length); i++) {
+        const p = wells[i], col = TREND[p.t].color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = col + '40'; ctx.fill(); ctx.lineWidth = 1.1 / s; ctx.strokeStyle = col; ctx.stroke();
       }
       if (selected) {
-        const X = toX(selected.x), Y = toY(selected.y);
-        ctx.beginPath(); ctx.arc(X, Y, r + 5, 0, Math.PI * 2); ctx.lineWidth = 2; ctx.strokeStyle = '#121b0e'; ctx.stroke();
-        ctx.beginPath(); ctx.arc(X, Y, r + 9, 0, Math.PI * 2); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(182,242,76,0.7)'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(selected.x, selected.y, r + 5 / s, 0, Math.PI * 2); ctx.lineWidth = 2 / s; ctx.strokeStyle = '#121b0e'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(selected.x, selected.y, r + 9 / s, 0, Math.PI * 2); ctx.lineWidth = 4 / s; ctx.strokeStyle = 'rgba(182,242,76,0.75)'; ctx.stroke();
       }
     }
+    ctx.restore();
   }
 
   function setLegend() {
@@ -317,37 +309,48 @@ function whenVisible(el, on, off) {
     selected = p;
     if (!p) { panel.innerHTML = '<p class="gw-panel-title">Select a district or well</p><p class="gw-panel-sub">Click a well to view its forecast</p>'; return; }
     const t = TREND[p.t];
-    panel.innerHTML = `<p class="gw-panel-title">Well ${p.id}</p><span class="gw-pill" style="color:${t.color};background:${t.color}22">${t.label}</span>${forecastSvg(p)}<div class="gw-meta"><span>past 12 mo</span><span>forecast</span></div>`;
+    panel.innerHTML = `<p class="gw-panel-title">Well ${p.id}</p><p class="gw-panel-sub">${p.d} district</p><span class="gw-pill" style="color:${t.color};background:${t.color}22">${t.label}</span>${forecastSvg(p)}<div class="gw-meta"><span>past 12 mo</span><span>forecast</span></div>`;
+  }
+  function showDistrict(dist) {
+    panel.innerHTML = dist
+      ? `<p class="gw-panel-title">${dist.name}</p><p class="gw-panel-sub">Stress: ${STRESS[dist.stress].label.toLowerCase()}</p>`
+      : '<p class="gw-panel-title">District stress</p><p class="gw-panel-sub">Click a district to see its stress level</p>';
   }
 
   canvas.addEventListener('click', (e) => {
-    if (mode !== 'wells') return;
-    const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    let best = null, bd = 196;
-    for (const p of inside) { const dx = toX(p.x) - x, dy = toY(p.y) - y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = p; } }
-    showWell(best); render(inside.length);
+    if (!ready) return;
+    const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left - ox) / s, y = (e.clientY - b.top - oy) / s;
+    if (mode === 'stress') { showDistrict(districts.find((d) => probe.isPointInPath(d.path, x, y))); return; }
+    let best = null, bd = (14 / s) ** 2;
+    for (const p of wells) { const dx = p.x - x, dy = p.y - y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = p; } }
+    showWell(best); render(wells.length);
   });
-  $$('.gw-tabs button', root).forEach((b) => b.addEventListener('click', () => {
-    mode = b.dataset.mode;
-    $$('.gw-tabs button', root).forEach((o) => o.classList.toggle('on', o === b));
-    if (mode === 'stress') { showWell(null); panel.innerHTML = '<p class="gw-panel-title">District stress</p><p class="gw-panel-sub">Coloured by forecast groundwater stress</p>'; }
-    else showWell(selected);
-    setLegend(); render(inside.length);
+  $$('.gw-tabs button', root).forEach((btn) => btn.addEventListener('click', () => {
+    mode = btn.dataset.mode;
+    $$('.gw-tabs button', root).forEach((o) => o.classList.toggle('on', o === btn));
+    if (mode === 'stress') showDistrict(null); else showWell(selected);
+    setLegend(); render(wells.length);
   }));
 
   function animate() {
     cancelAnimationFrame(raf);
-    if (reduceMotion) { render(inside.length); return; }
+    if (reduceMotion) { render(wells.length); return; }
     let drawn = 0;
-    (function step() { drawn += Math.max(3, inside.length / 60); render(drawn); if (drawn < inside.length) raf = requestAnimationFrame(step); })();
+    (function step() { drawn += Math.max(3, wells.length / 60); render(drawn); if (drawn < wells.length) raf = requestAnimationFrame(step); })();
   }
-  setup(); if (!ctx) return; setLegend(); render(0);
-  whenVisible(canvas, () => {
-    if (played) return; played = true; animate();
-    // Pick a sample well after the plot-in so the panel shows what the app does.
-    setTimeout(() => { if (!selected && mode === 'wells') { showWell(inside.find((p) => p.t === 'watch' && p.x > 180 && p.x < 300) || inside[(inside.length / 2) | 0]); render(inside.length); } }, reduceMotion ? 0 : 1600);
-  });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { stressCache = null; setup(); render(played ? inside.length : 0); }, 150); });
+  function start() {
+    whenVisible(canvas, () => {
+      if (played) return; played = true; animate();
+      setTimeout(() => {
+        if (!selected && mode === 'wells') { showWell(wells.find((p) => p.t === 'watch' && p.d === 'Sagar') || wells.find((p) => p.t === 'watch') || wells[0]); render(wells.length); }
+      }, reduceMotion ? 0 : 1600);
+    });
+  }
+  setLegend();
+  const load = window.MP_GEO ? Promise.resolve(window.MP_GEO) : fetch('assets/mp-geo.json').then((res) => res.json());
+  load.then((data) => { build(data); layout(); render(0); start(); })
+    .catch(() => { panel.innerHTML = '<p class="gw-panel-sub">Map data could not load.</p>'; });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); render(played ? wells.length : 0); }, 150); });
 })();
 
 /* ---------- InterviewIQ sample score ---------- */
