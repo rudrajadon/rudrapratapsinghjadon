@@ -511,6 +511,7 @@ $$('[data-copy]').forEach((b) => b.addEventListener('click', copyEmail));
     { label: 'Instagram', hint: '@rudrajadon18', run: open('https://www.instagram.com/rudrajadon18/') },
     { label: 'MP Groundwater Monitor (live)', hint: 'rudrajadon.in/mpgroundwater', run: open('/mpgroundwater/') },
     { label: 'IPL with Friends (live)', hint: 'rudrajadon.in/iplwithfriends', run: open('/iplwithfriends') },
+    { label: 'InterviewIQ (live)', hint: 'rudrajadon.in/interviewiq', run: open('/interviewiq/') },
     { label: 'Groundwater Forecasting repo', hint: 'repo', run: open('https://github.com/rudrajadon/Groundwater-Madhya-Pradesh') },
     { label: 'InterviewIQ repo', hint: 'repo', run: open('https://github.com/rudrajadon/InterviewIQ') },
     { label: 'IPL with Friends repo', hint: 'repo', run: open('https://github.com/rudrajadon/IPL-with-friends') },
