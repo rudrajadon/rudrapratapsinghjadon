@@ -386,6 +386,7 @@ h2 { margin-top: .9rem; font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.4rem);
 }
 @media (max-width: 640px) {
   .hero-figure { width: min(62vw, 15rem); justify-self: center; }
+  .card-visual { display: none; }
   .t1 { left: -4%; } .t3 { left: -6%; } .t2 { right: -14%; }
   .viz-bar > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .viz-bar > span:first-child::before { margin-right: .5rem; }
