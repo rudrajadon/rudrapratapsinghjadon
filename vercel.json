@@ -15,6 +15,11 @@
       "source": "/mpgroundwater",
       "destination": "/mpgroundwater/",
       "permanent": true
+    },
+    {
+      "source": "/interviewiq",
+      "destination": "/interviewiq/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -31,12 +36,12 @@
       "destination": "https://groundwater-madhya-pradesh.vercel.app/mpgroundwater/:path*"
     },
     {
-      "source": "/interviewiq",
-      "destination": "/interviewiq.html"
+      "source": "/interviewiq/",
+      "destination": "https://interviewiq-rho-five.vercel.app/interviewiq/"
     },
     {
       "source": "/interviewiq/:path*",
-      "destination": "/interviewiq.html"
+      "destination": "https://interviewiq-rho-five.vercel.app/interviewiq/:path*"
     }
   ]
 }

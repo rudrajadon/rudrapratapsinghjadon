@@ -25,7 +25,7 @@ The site is deployed on Vercel (project `rudrapratapsinghjadon`), which owns the
 | `/` | this portfolio |
 | `/mpgroundwater/` | proxied to the groundwater app on Vercel (`groundwater-madhya-pradesh.vercel.app`, built with `basePath: '/mpgroundwater'`) |
 | `/iplwithfriends` | redirects to https://iplwithfriends.in (its sign-in is tied to that domain) |
-| `/interviewiq` | `interviewiq.html`, a placeholder until InterviewIQ is deployed |
+| `/interviewiq/` | Rewrite to the InterviewIQ Vercel project (`interviewiq-rho-five.vercel.app`, site + API) |
 
 DNS at GoDaddy: `A @ 216.198.79.1` and `CNAME www e53058420ea95de6.vercel-dns-017.com`.
 
