@@ -40,6 +40,10 @@
       "destination": "https://interviewiq-rho-five.vercel.app/interviewiq/"
     },
     {
+      "source": "/interviewiq/:path*/",
+      "destination": "https://interviewiq-rho-five.vercel.app/interviewiq/:path*/"
+    },
+    {
       "source": "/interviewiq/:path*",
       "destination": "https://interviewiq-rho-five.vercel.app/interviewiq/:path*"
     }
