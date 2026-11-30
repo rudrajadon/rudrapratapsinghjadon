@@ -264,7 +264,7 @@ function whenVisible(el, on, off) {
       fit = Math.min((w - 48) / geo.w, (h - 88) / geo.h);
       baseZoom = 1;
     }
-    if (!played || !cx) { zoom = baseZoom; [cx, cy] = focus; }
+    if (!played || !cx) { zoom = baseZoom; [cx, cy] = w < 560 ? [geo.w / 2, geo.h / 2] : focus; }
     view();
   }
 

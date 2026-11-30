@@ -385,14 +385,18 @@ h2 { margin-top: .9rem; font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.4rem);
   .repo-tags { display: none; }
 }
 @media (max-width: 640px) {
-  .hero-figure { width: min(62vw, 15rem); }
+  .hero-figure { width: min(62vw, 15rem); justify-self: center; }
   .t1 { left: -4%; } .t3 { left: -6%; } .t2 { right: -14%; }
+  .viz-bar > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .viz-bar > span:first-child::before { margin-right: .5rem; }
+  .viz-live { flex-shrink: 0; }
+  .roadmap { width: 100%; }
   .spec th { width: 5.5rem; }
   .report { grid-template-columns: 1fr; justify-items: start; }
   .gaps { width: 100%; }
   .roadmap ol { grid-template-columns: 1fr; }
   .auction { grid-template-columns: 1fr; }
-  .feed { min-height: 170px; }
+  .feed { min-height: 120px; }
   .gw-map { min-height: 490px; }
   .gw-panel { width: min(11rem, 52%); padding: .55rem .65rem; }
   .gw-panel svg { height: 40px; }
@@ -403,10 +407,13 @@ h2 { margin-top: .9rem; font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.4rem);
   .log-item::before { left: 0; top: 1.75rem; }
   .log-body { padding-left: 0; }
   .repo-list a { grid-template-columns: 1fr; gap: .3rem; }
+  .repo-list a, .repo-list a:hover { padding-inline: 0; }
   .stack-grid { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr; }
   .card:hover { transform: none; box-shadow: var(--shadow); }
 }
+
+@media (hover: none) { .repo-list a:hover { background: none; } .repo-list a:hover .repo-desc { color: var(--soft); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
