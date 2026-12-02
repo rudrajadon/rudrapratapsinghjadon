@@ -67,6 +67,32 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   revealTargets.forEach((el) => io.observe(el));
 }
 
+/* ---------- stack groups: accordion on phones ---------- */
+{
+  const phone = matchMedia('(max-width: 640px)');
+  const groups = $$('.stack-group');
+  groups.forEach((g, i) => {
+    const h3 = $('h3', g), list = $('ul', g);
+    list.id = 'stack-list-' + (i + 1);
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'stack-toggle';
+    btn.setAttribute('aria-controls', list.id);
+    btn.innerHTML = h3.innerHTML + `<em class="stack-count">${list.children.length} skills</em><i class="stack-chev" aria-hidden="true"></i>`;
+    h3.replaceChildren(btn);
+    if (i === 0) g.classList.add('open');
+    btn.addEventListener('click', () => { if (!phone.matches) return; g.classList.toggle('open'); sync(); });
+  });
+  function sync() {
+    groups.forEach((g) => {
+      const btn = $('.stack-toggle', g);
+      if (phone.matches) { btn.setAttribute('aria-expanded', g.classList.contains('open')); btn.removeAttribute('tabindex'); }
+      else { btn.removeAttribute('aria-expanded'); btn.tabIndex = -1; }
+    });
+  }
+  if (phone.addEventListener) phone.addEventListener('change', sync);
+  sync();
+}
+
 /* ---------- card spotlight ---------- */
 if (finePointer) {
   $$('.card').forEach((card) => card.addEventListener('pointermove', (e) => {
