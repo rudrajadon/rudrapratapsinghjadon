@@ -154,7 +154,7 @@ function whenVisible(el, on, off) {
     for (const n of nodes) {
       if (n.a > 0.15) { ctx.beginPath(); ctx.arc(n.x, n.y, 7 + n.a * 9, 0, Math.PI * 2); ctx.fillStyle = `rgba(182,242,76,${n.a * 0.45})`; ctx.fill(); }
       ctx.beginPath(); ctx.arc(n.x, n.y, 3 + n.a * 2.6, 0, Math.PI * 2);
-      ctx.fillStyle = n.a > 0.05 ? '#b6f24c' : '#f7fbef';
+      ctx.fillStyle = n.a > 0.05 ? '#b6f24c' : '#f6f7f0';
       ctx.fill();
       ctx.lineWidth = 1.4; ctx.strokeStyle = n.a > 0.05 ? '#121b0e' : 'rgba(31,66,9,0.45)'; ctx.stroke();
     }
