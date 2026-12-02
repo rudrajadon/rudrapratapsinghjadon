@@ -253,6 +253,8 @@ function whenVisible(el, on, off) {
   function layout() {
     ({ ctx, w, h } = sizeCanvas(canvas));
     if (!ctx || !geo) return;
+    // Hidden (the preview is display:none on phones): nothing to lay out, and a 0-size canvas would give a negative scale.
+    if (w < 40 || h < 40) { fit = 0; return; }
     if (w < 560) {
       // Phones: the panel sits on top and the legend at the bottom, so frame the map between them.
       const top = panel.offsetTop + Math.max(panel.offsetHeight, 138) + 8, bottom = legend.offsetTop - 8;
@@ -277,7 +279,7 @@ function whenVisible(el, on, off) {
   }
 
   function render(n = drawn) {
-    if (!ctx || !ready) return;
+    if (!ctx || !ready || !(fit > 0)) return;
     drawn = n;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -298,7 +300,7 @@ function whenVisible(el, on, off) {
       r = Math.max(2.2, Math.min(6, 2.9 * Math.sqrt(zoom))) / s;
       for (let i = 0; i < Math.min(n, wells.length); i++) {
         const p = wells[i], col = TREND[p.t].color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0, r), 0, Math.PI * 2);
         ctx.fillStyle = col + '40'; ctx.fill(); ctx.lineWidth = 1.1 / s; ctx.strokeStyle = col; ctx.stroke();
       }
       if (selected) {
