@@ -342,6 +342,9 @@ h2 em { font-style: italic; color: var(--green-deep); }
 .stack-group:hover { border-color: var(--line); transform: translateY(-3px); box-shadow: var(--shadow); }
 .stack-group h3 { font: 400 1.65rem/1.1 var(--serif); letter-spacing: -.01em; display: flex; gap: .8rem; align-items: baseline; }
 .stack-group h3 span { font: 500 .72rem var(--mono); color: var(--green); }
+.stack-toggle { all: unset; display: flex; gap: .8rem; align-items: baseline; width: 100%; cursor: default; }
+.stack-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 8px; }
+.stack-count, .stack-chev { display: none; }
 .stack-group ul { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.1rem; }
 .stack-group li { font: 550 .84rem var(--sans); padding: .32rem .7rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--line-soft); color: var(--soft); transition: color .2s, background .2s, border-color .2s; }
 .stack-group li:hover { color: var(--green-deep); background: var(--lime-3); border-color: transparent; }
@@ -536,6 +539,14 @@ h2 em { font-style: italic; color: var(--green-deep); }
   .stack-group h3 { font-size: 1.3rem; }
   .stack-group ul { margin-top: .55rem; gap: .3rem; }
   .stack-group li { font-size: .76rem; padding: .2rem .5rem; border-radius: 6px; }
+  .js .stack-group { padding: 0; }
+  .js .stack-toggle { cursor: pointer; align-items: center; padding: .95rem 1.05rem; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  .js .stack-count { display: inline; margin-left: auto; font: 500 .74rem var(--sans); font-style: normal; color: var(--dim); }
+  .js .stack-chev { display: block; width: 8px; height: 8px; border-right: 1.5px solid var(--soft); border-bottom: 1.5px solid var(--soft); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease-out); flex: none; }
+  .js .stack-group.open .stack-chev { transform: translateY(2px) rotate(-135deg); }
+  .js .stack-group ul { display: none; margin: 0; padding: 0 1.05rem 1rem; }
+  .js .stack-group.open ul { display: flex; animation: rise .45s var(--ease-out); }
+  .js .stack-group.open { border-color: var(--line); box-shadow: var(--shadow); }
 
   /* about: no second portrait, fewer facts */
   .about-photo { display: none; }
