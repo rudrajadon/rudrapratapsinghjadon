@@ -278,7 +278,9 @@ body::before {
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to left, #000 0%, rgba(0,0,0,.55) 35%, transparent 100%);
 }
-.art-sakura, .art-waves { opacity: calc(var(--o, .95) * var(--art-fade, 1)); filter: opacity(0); animation: art-in 1.6s .2s ease forwards; }
+.art-sakura, .art-waves { opacity: var(--o, .95); filter: opacity(0); animation: art-in 1.6s .2s ease forwards; }
+.art-waves { opacity: calc(var(--o) * var(--art-fade, 1)); }
+.art-sakura { z-index: 2; }
 @keyframes art-in { to { filter: opacity(1); } }
 .art-waves { --o: .26; }
 @media (max-width: 1100px) {
