@@ -30,7 +30,7 @@
 
 (() => {
   const btn = document.querySelector('[data-stack-toggle]');
-  const list = document.querySelector('.stack');
+  const list = document.querySelector('[data-stack-more]');
   if (!btn || !list) return;
   btn.addEventListener('click', () => {
     const open = list.classList.toggle('open');
