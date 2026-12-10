@@ -294,7 +294,7 @@ body::before {
 .closing img { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); }
 .closing img { width: 100%; height: auto; display: block; max-height: 720px; object-fit: cover; object-position: 50% 100%; }
 @media (max-width: 640px) {
-  .closing img { height: 340px; object-position: 30% 100%; }
+  .closing img { height: 340px; object-position: 58% 100%; }
 }
 
 /* Toast */
