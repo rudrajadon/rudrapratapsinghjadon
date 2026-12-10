@@ -38,3 +38,12 @@
     btn.textContent = open ? 'Show less' : 'Show full stack';
   });
 })();
+
+// Fade the side art out when the closing painting scrolls into view.
+(() => {
+  const end = document.querySelector('.closing');
+  if (!end || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => {
+    document.body.classList.toggle('art-hidden', e.isIntersecting);
+  }, { rootMargin: '0px 0px -10% 0px' }).observe(end);
+})();
