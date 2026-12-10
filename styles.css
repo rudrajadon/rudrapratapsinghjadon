@@ -357,15 +357,15 @@ body::before {
   .stack-toggle { display: inline-block; }
   .stack-collapse {
     display: grid; grid-template-rows: 0fr;
-    transition: grid-template-rows 1.8s cubic-bezier(.45,.05,.25,1);
+    transition: grid-template-rows .7s cubic-bezier(.4,0,.2,1);
   }
   .stack-collapse > .stack { overflow: hidden; min-height: 0; }
   .stack-collapse.open { grid-template-rows: 1fr; }
-  .stack-collapse .stack > div { opacity: 0; transform: translateY(-8px); transition: opacity .9s ease, transform .9s ease; }
+  .stack-collapse .stack > div { opacity: 0; transform: translateY(-8px); transition: opacity .4s ease, transform .4s ease; }
   .stack-collapse.open .stack > div { opacity: 1; transform: none; }
-  .stack-collapse.open .stack > div:nth-child(1) { transition-delay: .3s; }
-  .stack-collapse.open .stack > div:nth-child(2) { transition-delay: .6s; }
-  .stack-collapse.open .stack > div:nth-child(3) { transition-delay: .9s; }
-  .stack-collapse.open .stack > div:nth-child(4) { transition-delay: 1.2s; }
-  .stack-collapse.open .stack > div:nth-child(5) { transition-delay: 1.5s; }
+  .stack-collapse.open .stack > div:nth-child(1) { transition-delay: .1s; }
+  .stack-collapse.open .stack > div:nth-child(2) { transition-delay: .18s; }
+  .stack-collapse.open .stack > div:nth-child(3) { transition-delay: .26s; }
+  .stack-collapse.open .stack > div:nth-child(4) { transition-delay: .34s; }
+  .stack-collapse.open .stack > div:nth-child(5) { transition-delay: .42s; }
 }
