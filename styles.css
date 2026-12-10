@@ -278,8 +278,8 @@ body::before {
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to left, #000 0%, rgba(0,0,0,.55) 35%, transparent 100%);
 }
-.art-sakura, .art-waves { opacity: 0; animation: art-in 1.6s .2s ease forwards; }
-@keyframes art-in { to { opacity: var(--o, .95); } }
+.art-sakura, .art-waves { opacity: calc(var(--o, .95) * var(--art-fade, 1)); filter: opacity(0); animation: art-in 1.6s .2s ease forwards; }
+@keyframes art-in { to { filter: opacity(1); } }
 .art-waves { --o: .26; }
 @media (max-width: 1100px) {
   .art-waves { display: none; }
@@ -291,11 +291,10 @@ body::before {
 }
 
 .closing { margin: 0; position: relative; z-index: 1; }
-.art { transition: opacity .8s ease; }
-.art-hidden .art { opacity: 0 !important; animation: none; }
-.closing img { width: 100%; height: auto; display: block; max-height: 640px; object-fit: cover; object-position: 50% 100%; }
+.closing img { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); }
+.closing img { width: 100%; height: auto; display: block; max-height: 720px; object-fit: cover; object-position: 50% 100%; }
 @media (max-width: 640px) {
-  .closing img { height: 320px; object-position: 62% 100%; }
+  .closing img { height: 340px; object-position: 30% 100%; }
 }
 
 /* Toast */
@@ -326,7 +325,7 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .page > * { animation: none; opacity: 1; transform: none; filter: none; }
-  .art-sakura, .art-waves { animation: none; opacity: var(--o, .95); }
+  .art-sakura, .art-waves { animation: none; filter: none; }
   .js .enso circle { animation: none; stroke-dasharray: 88 12; }
   .dot::after { animation: none; }
 }

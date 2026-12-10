@@ -39,11 +39,21 @@
   });
 })();
 
-// Fade the side art out when the closing painting scrolls into view.
+// Side art dissolves gradually as the closing painting scrolls up, tied to scroll position.
 (() => {
   const end = document.querySelector('.closing');
-  if (!end || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([e]) => {
-    document.body.classList.toggle('art-hidden', e.isIntersecting);
-  }, { rootMargin: '0px 0px -10% 0px' }).observe(end);
+  const root = document.documentElement;
+  if (!end) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const top = end.getBoundingClientRect().top;
+    const vh = window.innerHeight;
+    const t = Math.min(1, Math.max(0, (top - vh * 0.1) / (vh * 0.9)));
+    root.style.setProperty('--art-fade', t.toFixed(3));
+  };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();
