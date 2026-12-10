@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rudra Jadon · Rudra Pratap Singh Jadon, AI Engineer at IIT Indore</title>
   <meta name="description" content="Rudra Jadon (Rudra Pratap Singh Jadon) is an AI engineer and B.Tech student at IIT Indore. He builds deep learning systems and full-stack apps, including MP Groundwater forecasting for Madhya Pradesh, InterviewIQ and IPL With Friends.">
-  <meta name="theme-color" content="#f6f7f0">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://rudrajadon.in/">
   <meta name="author" content="Rudra Pratap Singh Jadon">
@@ -24,9 +24,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="main.js" defer></script>
@@ -78,340 +76,148 @@
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
-  <div class="progress" aria-hidden="true"><span></span></div>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Rudra Pratap Singh Jadon, back to top"><span class="brand-mark" aria-hidden="true">rj</span><span class="brand-name">rudra<span>.</span>jadon</span></a>
-      <nav class="nav" aria-label="Main">
-        <a href="#work">work</a>
-        <a href="#experience">experience</a>
-        <a href="#lab">lab</a>
-        <a href="#stack">stack</a>
-        <a href="#about">about</a>
+  <main id="main" class="page">
+    <!-- INTRO -->
+    <header class="intro" id="top">
+      <img class="avatar" src="assets/rudra-avatar.webp" width="320" height="320" alt="Rudra Pratap Singh Jadon" fetchpriority="high">
+      <h1><span class="name">Rudra Pratap Singh Jadon</span> <span class="role">AI Engineer</span></h1>
+      <p class="lead">I turn models into products people use. I’m an AI engineer and B.Tech student at IIT Indore, building deep learning systems and the full-stack apps around them, from groundwater forecasting to real-time multiplayer games.</p>
+      <p class="muted">Most of my work sits where a model stops being a notebook: training it, serving it, and building the interface around it. You can reach me by <a href="mailto:rudrajadon18@gmail.com">email</a>, or find me on <a href="https://github.com/rudrajadon" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/rudrajadon18/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://www.instagram.com/rudrajadon18/" target="_blank" rel="noopener">Instagram</a>.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Open to engineering roles and research · Indore, India</p>
+      <nav class="quick" aria-label="Quick links">
+        <a class="pill pill-dark" href="assets/rudra-jadon-resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+        <button class="pill" type="button" data-copy="rudrajadon18@gmail.com"><span data-copy-label>Copy email</span></button>
       </nav>
-      <div class="header-actions">
-        <button class="kbd-button" type="button" data-palette-open aria-label="Open command menu"><span class="kb-wide">Search</span><span class="kb-narrow">Menu</span><kbd data-mod>⌘</kbd><kbd>K</kbd></button>
-        <a class="header-cta" href="#contact">Contact</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas class="hero-net" aria-hidden="true"></canvas>
-      <div class="hero-grid wrap">
-        <div class="hero-copy">
-          <p class="prompt"><span class="prompt-sign">~$</span> <span class="typed" data-text="whoami --verbose">whoami --verbose</span><span class="caret" aria-hidden="true"></span></p>
-          <h1 id="hero-title">I turn <strong>models</strong><br> into <strong>products</strong><br> people use.</h1>
-          <p class="lede">I’m <b>Rudra Pratap Singh Jadon</b>, an AI engineer and B.Tech student at IIT Indore. I build deep learning systems and the full-stack apps around them, from groundwater forecasting to real-time multiplayer games.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
-            <a class="btn" href="assets/rudra-jadon-resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
-            <a class="icon-link" href="https://github.com/rudrajadon" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
-            <a class="icon-link" href="https://www.linkedin.com/in/rudrajadon18/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-            <a class="icon-link" href="https://www.instagram.com/rudrajadon18/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3.7a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
-          </div>
-        </div>
-        <figure class="hero-figure">
-          <div class="portrait">
-            <img src="assets/rudra-cutout-720.webp" width="720" height="964" alt="Rudra Pratap Singh Jadon" fetchpriority="high">
-          </div>
-          <figcaption class="node-tags" aria-hidden="true">
-            <span class="node-tag t1">PyTorch</span>
-            <span class="node-tag t2">PostgreSQL</span>
-            <span class="node-tag t3">FastAPI</span>
-            <span class="node-tag t4">React</span>
-          </figcaption>
-        </figure>
-      </div>
-      <div class="hero-meta wrap">
-        <span><i class="dot" aria-hidden="true"></i>Open to engineering roles and research</span>
-        <span>Indore, India · 22.72°N 75.86°E</span>
-        <span>B.Tech · IIT Indore · 2023 → present</span>
-      </div>
-    </section>
-
-    <div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="ticker-track"><span>PyTorch</span><span>Gemini</span><span>FastAPI</span><span>LSTMs</span><span>React</span><span>PostGIS</span><span>LangChain</span><span>Socket.IO</span><span>Next.js</span><span>Docker</span><span>LoRA</span><span>MongoDB</span><span>TypeScript</span><span>RAG</span><span>AWS</span><span>PyTorch</span><span>Gemini</span><span>FastAPI</span><span>LSTMs</span><span>React</span><span>PostGIS</span><span>LangChain</span><span>Socket.IO</span><span>Next.js</span><span>Docker</span><span>LoRA</span><span>MongoDB</span><span>TypeScript</span><span>RAG</span><span>AWS</span></div></div></div>
-
-    <!-- EVALS -->
-    <section class="evals" aria-labelledby="evals-title">
-      <div class="wrap">
-        <h2 class="eyebrow" id="evals-title"><span>eval_results</span> What the numbers say</h2>
-        <dl class="eval-grid">
-          <div class="eval"><dt>IPL with Friends</dt><dd><b data-count="10000" data-suffix="+">10,000+</b><small>registered users</small><span class="eval-short" aria-hidden="true">IPL app users</span></dd></div>
-          <div class="eval"><dt>Groundwater forecasting</dt><dd><b data-count="1200" data-suffix="+">1,200+</b><small>observation wells modelled</small><span class="eval-short" aria-hidden="true">wells modelled</span></dd></div>
-          <div class="eval"><dt>JEE Main 2023</dt><dd><b>99.63</b><small>percentile</small><span class="eval-short" aria-hidden="true">JEE Main percentile</span></dd></div>
-          <div class="eval"><dt>Codeforces</dt><dd><b data-count="1467" data-raw>1467</b><small>max rating · Specialist</small><span class="eval-short" aria-hidden="true">Codeforces max</span></dd></div>
-          <div class="eval"><dt>Problem solving</dt><dd><b data-count="600" data-suffix="+">600+</b><small>LeetCode, Codeforces, GfG</small><span class="eval-short" aria-hidden="true">problems solved</span></dd></div>
-          <div class="eval"><dt>ISC 2022 boards</dt><dd><b>City #1</b><small>rank in Indore</small><span class="eval-short" aria-hidden="true">ISC 2022, Indore</span></dd></div>
-        </dl>
-      </div>
-    </section>
+    </header>
 
     <!-- WORK -->
-    <section class="section work" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow"><span>01 / work</span> Selected projects</p>
-          <h2 id="work-title">Model cards for the things I’ve <em>shipped.</em></h2>
-          <p class="section-sub">Each project written up the way ML teams document models: what it does, what goes in, what comes out, and what it runs on.</p>
-        </header>
-
-        <article class="card" aria-labelledby="p-groundwater">
-          <div class="card-body">
-            <p class="card-path"><span>rudrajadon/</span>Groundwater-Madhya-Pradesh</p>
-            <h3 id="p-groundwater">MP Groundwater Forecasting</h3>
-            <p class="card-summary">A monitoring and forecasting platform for groundwater across Madhya Pradesh, built in the Water, Climate &amp; Sustainability Lab at IIT Indore.</p>
-            <table class="spec">
-              <caption class="visually-hidden">Groundwater Forecasting specification</caption>
-              <tr><th scope="row">task</th><td>12-month groundwater level forecasts and district stress maps</td></tr>
-              <tr><th scope="row">model</th><td>Hybrid PGNN-LSTM capturing spatial dependencies between wells</td></tr>
-              <tr><th scope="row">data</th><td>1,200+ observation wells, 30+ years of records, rainfall</td></tr>
-              <tr><th scope="row">serving</th><td>FastAPI inference endpoints with CI/CD</td></tr>
-              <tr><th scope="row">stack</th><td><span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL + PostGIS</span><span class="chip">Next.js</span><span class="chip">Docker</span></td></tr>
-            </table>
-            <div class="card-links"><a class="text-link" href="/mpgroundwater/" target="_blank" rel="noopener" title="MP Groundwater Monitor: Madhya Pradesh groundwater forecasting">Open live app <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/rudrajadon/Groundwater-Madhya-Pradesh" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a></div>
+    <section class="block" id="work" aria-labelledby="work-title">
+      <h2 class="label" id="work-title">Selected work</h2>
+      <ul class="projects">
+        <li class="project">
+          <span class="mark mark-gw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c-2.9 3.6-6 7.4-6 10.8a6 6 0 0 0 12 0c0-3.4-3.1-7.2-6-10.8Z"/><path d="M8.6 14.6c.5 1.6 1.8 2.6 3.4 2.6" stroke-linecap="round"/></svg></span>
+          <div class="project-body">
+            <h3><a href="/mpgroundwater/" target="_blank" rel="noopener" title="MP Groundwater Monitor: Madhya Pradesh groundwater forecasting">MP Groundwater Forecasting <span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>A monitoring and forecasting platform for groundwater across Madhya Pradesh, built in the Water, Climate &amp; Sustainability Lab at IIT Indore. A hybrid PGNN-LSTM forecasts 12 months ahead across 1,200+ observation wells and 30+ years of records.</p>
+            <p class="meta"><span>PyTorch · FastAPI · PostGIS · Next.js</span><a href="https://github.com/rudrajadon/Groundwater-Madhya-Pradesh" target="_blank" rel="noopener">Code</a></p>
           </div>
-          <div class="card-visual viz-gw" aria-hidden="true">
-            <div class="gw-top">
-              <div class="gw-brand"><span class="gw-logo">gw</span><div><b>MP Groundwater Monitor</b><small>Real-time forecasting &amp; analysis</small></div></div>
-              <div class="gw-tabs"><button type="button" tabindex="-1" class="on" data-mode="wells">Wells</button><button type="button" tabindex="-1" data-mode="stress">Stress Map</button></div>
-            </div>
-            <div class="gw-map">
-              <canvas data-wells></canvas>
-              <div class="gw-zoom"><button type="button" tabindex="-1" data-zoom="in" aria-label="Zoom in">+</button><button type="button" tabindex="-1" data-zoom="out" aria-label="Zoom out">−</button></div>
-              <div class="gw-panel" data-gw-panel>
-                <p class="gw-panel-title">Select a district or well</p>
-                <p class="gw-panel-sub">Click a well to view its forecast</p>
-              </div>
-              <div class="gw-legend" data-gw-legend></div>
-            </div>
-            <div class="viz-legend"><span>1,200+ wells · 12-month forecasts</span><span class="viz-note">UI recreation · sample data</span></div>
+        </li>
+        <li class="project">
+          <span class="mark mark-iq" aria-hidden="true">iq</span>
+          <div class="project-body">
+            <h3><a href="/interviewiq/" target="_blank" rel="noopener">InterviewIQ <span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>An AI interview preparation platform. Upload a resume and a job description, get back a match score, skill gaps, likely questions and a day-by-day plan, with Gemini and Zod-validated structured output.</p>
+            <p class="meta"><span>React 19 · Node · MongoDB · Puppeteer</span><a href="https://github.com/rudrajadon/InterviewIQ" target="_blank" rel="noopener">Code</a></p>
           </div>
-        </article>
-
-        <article class="card card-flip" aria-labelledby="p-interviewiq">
-          <div class="card-body">
-            <p class="card-path"><span>rudrajadon/</span>InterviewIQ</p>
-            <h3 id="p-interviewiq">InterviewIQ</h3>
-            <p class="card-summary">An AI interview preparation platform. Upload a resume and a job description, get back a match score, skill gaps and a day-by-day plan.</p>
-            <table class="spec">
-              <caption class="visually-hidden">InterviewIQ specification</caption>
-              <tr><th scope="row">task</th><td>Personalized interview reports and skill-gap analysis</td></tr>
-              <tr><th scope="row">model</th><td>Google Gemini with Zod-validated structured output</td></tr>
-              <tr><th scope="row">input</th><td>Resume PDF, self-description, job description</td></tr>
-              <tr><th scope="row">output</th><td>Match score, technical and behavioural questions, roadmap, tailored PDF resume</td></tr>
-              <tr><th scope="row">stack</th><td><span class="chip">React 19</span><span class="chip">Node + Express</span><span class="chip">MongoDB</span><span class="chip">JWT</span><span class="chip">Puppeteer</span></td></tr>
-            </table>
-            <div class="card-links"><a class="text-link" href="/interviewiq/" target="_blank" rel="noopener">Open live app <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/rudrajadon/InterviewIQ" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li class="project">
+          <span class="mark mark-ipl" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M7.2 6.2c1.9 1.6 3 3.6 3 5.8s-1.1 4.2-3 5.8M16.8 6.2c-1.9 1.6-3 3.6-3 5.8s1.1 4.2 3 5.8" stroke-linecap="round"/></svg></span>
+          <div class="project-body">
+            <h3><a href="/iplwithfriends" target="_blank" rel="noopener">IPL with Friends <span class="arrow" aria-hidden="true">↗</span></a> <span class="badge">10,000+ users</span></h3>
+            <p>A real-time multiplayer IPL player auction. Friends open a private room, bid live over Socket.IO, and the app scores each squad from players’ past performances.</p>
+            <p class="meta"><span>React · Node · Socket.IO · MongoDB</span><a href="https://github.com/rudrajadon/IPL-with-friends" target="_blank" rel="noopener">Code</a></p>
           </div>
-          <div class="card-visual viz-report" aria-hidden="true">
-            <div class="viz-bar"><span>report.json</span><span class="viz-note">sample output</span></div>
-            <div class="report">
-              <div class="score">
-                <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="score-track"/><circle cx="60" cy="60" r="50" class="score-fill" pathLength="100"/></svg>
-                <div><b data-score>0</b><span>match score</span></div>
-              </div>
-              <div class="gaps">
-                <p class="mini-label">skill_gaps</p>
-                <ul>
-                  <li><span>System design</span><em class="sev sev-high">high</em></li>
-                  <li><span>Docker</span><em class="sev sev-med">medium</em></li>
-                  <li><span>SQL indexing</span><em class="sev sev-low">low</em></li>
-                </ul>
-              </div>
-              <div class="roadmap">
-                <p class="mini-label">roadmap</p>
-                <ol>
-                  <li><b>Day 1</b> Review core data structures</li>
-                  <li><b>Day 2</b> Practise two system design prompts</li>
-                  <li><b>Day 3</b> Mock behavioural round</li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card" aria-labelledby="p-ipl">
-          <div class="card-body">
-            <p class="card-path"><span>rudrajadon/</span>IPL-with-friends</p>
-            <h3 id="p-ipl">IPL with Friends</h3>
-            <p class="card-summary">A real-time multiplayer IPL player auction. Friends open a private room, bid live, and the app scores each squad from players’ past performances.</p>
-            <table class="spec">
-              <caption class="visually-hidden">IPL with Friends specification</caption>
-              <tr><th scope="row">task</th><td>Live group auctions with private rooms and concurrent sessions</td></tr>
-              <tr><th scope="row">logic</th><td>Player points from historical performance decide the winning team</td></tr>
-              <tr><th scope="row">transport</th><td>Bidirectional events over Socket.IO</td></tr>
-              <tr><th scope="row">usage</th><td>10,000+ registered users</td></tr>
-              <tr><th scope="row">stack</th><td><span class="chip">React</span><span class="chip">Node + Express</span><span class="chip">Socket.IO</span><span class="chip">MongoDB</span><span class="chip">Clerk</span></td></tr>
-            </table>
-            <div class="card-links"><a class="text-link" href="/iplwithfriends" target="_blank" rel="noopener">Open live app <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/rudrajadon/IPL-with-friends" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a></div>
-          </div>
-          <div class="card-visual viz-auction" aria-hidden="true">
-            <div class="viz-bar"><span>room/friends-league</span><span class="viz-live"><i></i>live · sample room</span></div>
-            <div class="auction">
-              <div class="lot">
-                <p class="mini-label">on the block</p>
-                <p class="lot-name">All-rounder · Lot 17</p>
-                <dl class="lot-stats">
-                  <div><dt>base</dt><dd data-base>₹2.00 Cr</dd></div>
-                  <div><dt>bids</dt><dd data-bids>0</dd></div>
-                  <div><dt>leading</dt><dd data-lead>none yet</dd></div>
-                </dl>
-                <p class="lot-bid"><span>current bid</span><b data-bid>₹2.00 Cr</b></p>
-                <div class="timer"><span data-timer></span></div>
-              </div>
-              <ol class="feed" data-feed></ol>
-            </div>
-          </div>
-        </article>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <!-- EXPERIENCE -->
-    <section class="section experience" id="experience" aria-labelledby="exp-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow"><span>02 / experience</span> Research and engineering</p>
-          <h2 id="exp-title">Where I’ve been <em>training.</em></h2>
-        </header>
-        <ol class="log">
-          <li class="log-item">
-            <div class="log-when"><span>Jul 2026 – Nov 2026</span></div>
-            <div class="log-body">
-              <h3>AI Application Developer <span>· Water, Climate &amp; Sustainability Lab, IIT Indore</span></h3>
-              <ul>
-                <li>Designed a hybrid PGNN-LSTM architecture to forecast 12-month groundwater levels across 1,200+ observation wells.</li>
-                <li>Built a CI/CD pipeline and deployed FastAPI inference endpoints serving real-time water level estimates.</li>
-                <li>Structured 30+ years of historical data in PostgreSQL with PostGIS for geospatial queries.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="log-item">
-            <div class="log-when"><span>Jun 2025 – Aug 2025</span></div>
-            <div class="log-body">
-              <h3>Deep Learning Research Intern <span>· IIT Indore</span></h3>
-              <ul>
-                <li>Built an LSTM model in PyTorch on 4 years of daily meteorological data to forecast precipitation and classify regional flood risk.</li>
-                <li>Deployed the model behind FastAPI and Docker so distributed research teams could call it directly.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="log-item">
-            <div class="log-when"><span>Aug 2023 – present</span></div>
-            <div class="log-body">
-              <h3>B.Tech <span>· Indian Institute of Technology Indore</span></h3>
-              <ul>
-                <li>CPI 8.13. Codeforces Specialist and 600+ algorithmic problems solved on the side.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
+    <section class="block" id="experience" aria-labelledby="exp-title">
+      <h2 class="label" id="exp-title">Experience</h2>
+      <ol class="rows">
+        <li class="row">
+          <div class="row-head"><h3>AI Application Developer</h3><span class="when">Jul – Nov 2026</span></div>
+          <p class="org">Water, Climate &amp; Sustainability Lab, IIT Indore</p>
+          <ul class="points">
+            <li>Designed a hybrid PGNN-LSTM architecture to forecast 12-month groundwater levels across 1,200+ observation wells.</li>
+            <li>Built a CI/CD pipeline and deployed FastAPI inference endpoints serving real-time water level estimates.</li>
+            <li>Structured 30+ years of historical data in PostgreSQL with PostGIS for geospatial queries.</li>
+          </ul>
+        </li>
+        <li class="row">
+          <div class="row-head"><h3>Deep Learning Research Intern</h3><span class="when">Jun – Aug 2025</span></div>
+          <p class="org">IIT Indore</p>
+          <ul class="points">
+            <li>Built an LSTM model in PyTorch on 4 years of daily meteorological data to forecast precipitation and classify regional flood risk.</li>
+            <li>Deployed the model behind FastAPI and Docker so distributed research teams could call it directly.</li>
+          </ul>
+        </li>
+        <li class="row">
+          <div class="row-head"><h3>B.Tech</h3><span class="when">2023 – present</span></div>
+          <p class="org">Indian Institute of Technology Indore</p>
+          <ul class="points">
+            <li>CPI 8.13. Codeforces Specialist and 600+ algorithmic problems solved on the side.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="block" id="numbers" aria-labelledby="numbers-title">
+      <h2 class="label" id="numbers-title">Highlights</h2>
+      <dl class="stats">
+        <div><dt>10,000+</dt><dd>IPL with Friends users</dd></div>
+        <div><dt>1,200+</dt><dd>wells modelled</dd></div>
+        <div><dt>99.63</dt><dd>JEE Main 2023 percentile</dd></div>
+        <div><dt>1467</dt><dd>Codeforces max · Specialist</dd></div>
+        <div><dt>600+</dt><dd>problems solved</dd></div>
+        <div><dt>City #1</dt><dd>ISC 2022, Indore</dd></div>
+      </dl>
     </section>
 
     <!-- LAB -->
-    <section class="section lab" id="lab" aria-labelledby="lab-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow"><span>03 / lab</span> Experiments and side projects</p>
-          <h2 id="lab-title">More things I’ve <em>built</em> and explored.</h2>
-        </header>
-        <ul class="repo-list">
-          <li><a href="https://github.com/rudrajadon/Persona-Based-Chat" target="_blank" rel="noopener"><span class="repo-name">Persona-Based-Chat</span><span class="repo-desc">Fine-tuned Llama 2 7B with LoRA and 4-bit quantization for persona-consistent conversations, published on Hugging Face.</span><span class="repo-tags">LLMs · PEFT</span></a></li>
-          <li><a href="https://github.com/rudrajadon/IPL-with-friends" target="_blank" rel="noopener"><span class="repo-name">IPL-with-friends</span><span class="repo-desc">A real-time multiplayer IPL auction: friends bid live in private rooms, and squads are scored from past player performances. 10,000+ registered users.</span><span class="repo-tags">Real time · Socket.IO</span></a></li>
-          <li><a href="https://github.com/rudrajadon/InterviewIQ" target="_blank" rel="noopener"><span class="repo-name">InterviewIQ</span><span class="repo-desc">AI interview prep: upload a resume and a job description, get a match score, skill gaps and a day-by-day plan.</span><span class="repo-tags">GenAI · MERN</span></a></li>
-          <li><a href="https://github.com/rudrajadon/EchoChat" target="_blank" rel="noopener"><span class="repo-name">EchoChat</span><span class="repo-desc">A real-time MERN chat app with online status, image sharing and theming, deployed online.</span><span class="repo-tags">Real time · MERN</span></a></li>
-          <li><a href="https://github.com/rudrajadon/Social-Media-App" target="_blank" rel="noopener"><span class="repo-name">Social-Media-App</span><span class="repo-desc">Social Buzz, a full-stack social network on the Next.js App Router with Clerk auth and image posts.</span><span class="repo-tags">Next.js · Clerk</span></a></li>
-          <li><a href="https://github.com/rudrajadon/Image-Classifier" target="_blank" rel="noopener"><span class="repo-name">Image-Classifier</span><span class="repo-desc">A CNN in TensorFlow/Keras that tells AI-generated images apart from real ones.</span><span class="repo-tags">Computer vision</span></a></li>
-          <li><a href="https://github.com/rudrajadon/Exploring-Solana" target="_blank" rel="noopener"><span class="repo-name">Exploring-Solana</span><span class="repo-desc">Experiments with Solana Web3.js.</span><span class="repo-tags">Web3</span></a></li>
-        </ul>
-        <a class="text-link more" href="https://github.com/rudrajadon?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub <span aria-hidden="true">↗</span></a>
-      </div>
+    <section class="block" id="lab" aria-labelledby="lab-title">
+      <h2 class="label" id="lab-title">More projects</h2>
+      <ul class="repos">
+        <li><a href="https://github.com/rudrajadon/Persona-Based-Chat" target="_blank" rel="noopener"><span class="repo-name">Persona-Based-Chat</span><span class="repo-desc">Llama 2 7B fine-tuned with LoRA and 4-bit quantization for persona-consistent conversations, on Hugging Face.</span></a></li>
+        <li class="dup"><a href="https://github.com/rudrajadon/IPL-with-friends" target="_blank" rel="noopener"><span class="repo-name">IPL-with-friends</span><span class="repo-desc">Real-time multiplayer IPL auction in private rooms, scored from past player performances.</span></a></li>
+        <li class="dup"><a href="https://github.com/rudrajadon/InterviewIQ" target="_blank" rel="noopener"><span class="repo-name">InterviewIQ</span><span class="repo-desc">Resume and job description in, match score, skill gaps and a day-by-day plan out.</span></a></li>
+        <li><a href="https://github.com/rudrajadon/EchoChat" target="_blank" rel="noopener"><span class="repo-name">EchoChat</span><span class="repo-desc">Real-time MERN chat with online status, image sharing and theming.</span></a></li>
+        <li><a href="https://github.com/rudrajadon/Social-Media-App" target="_blank" rel="noopener"><span class="repo-name">Social-Media-App</span><span class="repo-desc">Social Buzz, a social network on the Next.js App Router with Clerk auth and image posts.</span></a></li>
+        <li><a href="https://github.com/rudrajadon/Image-Classifier" target="_blank" rel="noopener"><span class="repo-name">Image-Classifier</span><span class="repo-desc">A TensorFlow/Keras CNN that tells AI-generated images apart from real ones.</span></a></li>
+        <li><a href="https://github.com/rudrajadon/Exploring-Solana" target="_blank" rel="noopener"><span class="repo-name">Exploring-Solana</span><span class="repo-desc">Experiments with Solana Web3.js.</span></a></li>
+      </ul>
+      <a class="more" href="https://github.com/rudrajadon?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub <span aria-hidden="true">↗</span></a>
     </section>
 
     <!-- STACK -->
-    <section class="section stack" id="stack" aria-labelledby="stack-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow"><span>04 / stack</span> Tools I reach for</p>
-          <h2 id="stack-title">From the training loop to the <em>deploy button.</em></h2>
-        </header>
-        <div class="stack-grid">
-          <section class="stack-group"><h3><span>01</span>Languages</h3><ul><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C / C++</li><li>SQL</li><li>Bash</li><li>HTML / CSS</li></ul></section>
-          <section class="stack-group"><h3><span>02</span>Machine learning</h3><ul><li>PyTorch</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>LSTMs · time series</li><li>Graph neural networks</li><li>CNNs</li><li>Transformers</li></ul></section>
-          <section class="stack-group"><h3><span>03</span>Generative AI &amp; LLMs</h3><ul><li>RAG</li><li>Vector search · FAISS · Qdrant</li><li>Embeddings</li><li>LLM fine-tuning · LoRA · PEFT</li><li>AI agents</li><li>Structured output · Zod</li><li>LangChain</li><li>Gemini · OpenAI · Claude APIs</li><li>Hugging Face</li></ul></section>
-          <section class="stack-group"><h3><span>04</span>Backend &amp; APIs</h3><ul><li>FastAPI</li><li>Node · Express</li><li>REST APIs</li><li>tRPC</li><li>WebSockets · Socket.IO</li><li>Auth · JWT · OAuth</li><li>Payments · Razorpay</li><li>PDF generation · Puppeteer</li></ul></section>
-          <section class="stack-group"><h3><span>05</span>Databases</h3><ul><li>PostgreSQL · PostGIS</li><li>MongoDB</li><li>MySQL</li><li>Supabase</li><li>Prisma</li><li>SQLAlchemy · Alembic</li><li>Drizzle ORM</li></ul></section>
-          <section class="stack-group"><h3><span>06</span>Frontend &amp; mobile</h3><ul><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>shadcn/ui · Radix</li><li>TanStack Query</li><li>Redux Toolkit · Zustand</li><li>Framer Motion</li><li>React Native · Expo</li></ul></section>
-          <section class="stack-group"><h3><span>07</span>Data &amp; geospatial</h3><ul><li>pandas · NumPy</li><li>SciPy</li><li>Matplotlib · Recharts</li><li>GeoPandas · Shapely</li><li>Leaflet maps</li><li>Jupyter</li></ul></section>
-          <section class="stack-group"><h3><span>08</span>Cloud &amp; DevOps</h3><ul><li>Docker · Compose</li><li>CI/CD · GitHub Actions</li><li>AWS · S3</li><li>Azure</li><li>GCP</li><li>Vercel · Render</li><li>Linux</li></ul></section>
-          <section class="stack-group"><h3><span>09</span>Testing &amp; tooling</h3><ul><li>Jest</li><li>Vitest</li><li>React Testing Library</li><li>ESLint · Prettier</li><li>Git · GitHub</li><li>Vite</li></ul></section>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div class="about-photo">
-          <img loading="lazy" src="assets/rudra-studio-800.webp" width="765" height="1024" alt="Portrait of Rudra Jadon">
-        </div>
-        <div class="about-copy">
-          <p class="eyebrow"><span>05 / about</span> A little about me</p>
-          <h2 id="about-title">Curious by nature. <em>Engineer by practice.</em></h2>
-          <p>I’m Rudra Jadon, a B.Tech student at IIT Indore, and I like the point where a model stops being a notebook and becomes something people can use. Most of my work sits there: training the model, serving it, and building the interface around it.</p>
-          <p>Outside of projects I do competitive programming, and I keep exploring mobile development and Web3.</p>
-          <dl class="facts">
-            <div><dt>education</dt><dd>B.Tech, IIT Indore · CPI 8.13</dd></div>
-            <div><dt>focus</dt><dd>ML systems, generative AI, full stack</dd></div>
-            <div><dt>based in</dt><dd>Indore, India</dd></div>
-            <div><dt>off-hours</dt><dd>Competitive programming · Codeforces Specialist</dd></div>
-          </dl>
-          <a class="btn" href="assets/rudra-jadon-resume.pdf" download>Download resume <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
+    <section class="block" id="stack" aria-labelledby="stack-title">
+      <h2 class="label" id="stack-title">Stack</h2>
+      <dl class="stack">
+        <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C / C++, SQL, Bash, HTML / CSS</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow / Keras, scikit-learn, LSTMs and time series, graph neural networks, CNNs, Transformers</dd></div>
+        <div><dt>Generative AI</dt><dd>RAG, vector search (FAISS, Qdrant), embeddings, fine-tuning with LoRA / PEFT, AI agents, structured output with Zod, LangChain, Gemini, OpenAI and Claude APIs, Hugging Face</dd></div>
+        <div><dt>Backend</dt><dd>FastAPI, Node / Express, REST, tRPC, WebSockets / Socket.IO, JWT and OAuth, Razorpay, Puppeteer PDFs</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL / PostGIS, MongoDB, MySQL, Supabase, Prisma, SQLAlchemy / Alembic, Drizzle ORM</dd></div>
+        <div><dt>Frontend</dt><dd>React, Next.js, Tailwind CSS, shadcn/ui, Radix, TanStack Query, Redux Toolkit, Zustand, Framer Motion, React Native / Expo</dd></div>
+        <div><dt>Data</dt><dd>pandas, NumPy, SciPy, Matplotlib, Recharts, GeoPandas, Shapely, Leaflet, Jupyter</dd></div>
+        <div><dt>Cloud</dt><dd>Docker / Compose, CI/CD with GitHub Actions, AWS / S3, Azure, GCP, Vercel, Render, Linux</dd></div>
+        <div><dt>Tooling</dt><dd>Jest, Vitest, React Testing Library, ESLint, Prettier, Git, Vite</dd></div>
+      </dl>
+      <button class="more stack-toggle" type="button" aria-expanded="false" data-stack-toggle>Show full stack</button>
     </section>
 
     <!-- CONTACT -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <p class="prompt"><span class="prompt-sign">~$</span> ping rudra</p>
-        <h2 id="contact-title">Let’s build something that <em>ships.</em></h2>
-        <p class="contact-sub">For engineering roles, research, or a good idea worth building together.</p>
-        <div class="contact-row">
-          <a class="email" href="mailto:rudrajadon18@gmail.com">rudrajadon18@gmail.com</a>
-          <button class="btn copy" type="button" data-copy="rudrajadon18@gmail.com"><span data-copy-label>Copy email</span></button>
-        </div>
-        <ul class="contact-links">
-          <li><a href="https://github.com/rudrajadon" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="https://www.linkedin.com/in/rudrajadon18/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-          <li><a href="https://www.instagram.com/rudrajadon18/" target="_blank" rel="noopener">Instagram ↗</a></li>
-          <li><a href="https://codeforces.com/profile/rudrajadon" target="_blank" rel="noopener">Codeforces ↗</a></li>
-          <li><a href="https://huggingface.co/rudrajadon18" target="_blank" rel="noopener">Hugging Face ↗</a></li>
-        </ul>
-      </div>
+    <section class="block" id="contact" aria-labelledby="contact-title">
+      <h2 class="label" id="contact-title">Contact</h2>
+      <p class="muted">For engineering roles, research, or a good idea worth building together, write to <a href="mailto:rudrajadon18@gmail.com">rudrajadon18@gmail.com</a>.</p>
+      <ul class="links">
+        <li><a href="https://github.com/rudrajadon" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/rudrajadon18/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/rudrajadon18/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://codeforces.com/profile/rudrajadon" target="_blank" rel="noopener">Codeforces</a></li>
+        <li><a href="https://huggingface.co/rudrajadon18" target="_blank" rel="noopener">Hugging Face</a></li>
+        <li><a href="assets/rudra-jadon-resume.pdf" download>Resume (PDF)</a></li>
+      </ul>
     </section>
+
+    <footer class="foot">
+      <p>© 2026 Rudra Pratap Singh Jadon</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <p>© 2026 Rudra Pratap Singh Jadon</p>
-      <p class="footer-note">Hand-written HTML, CSS and JS. No framework. Press <kbd>/</kbd> to jump anywhere.</p>
-    </div>
-    <div class="wordmark wrap" aria-hidden="true">rudra<span>.</span>jadon</div>
-  </footer>
-
-  <!-- Command palette -->
-  <dialog class="palette" aria-label="Command menu">
-    <form method="dialog" class="palette-inner" role="search">
-      <label class="visually-hidden" for="palette-input">Type a command or section</label>
-      <div class="palette-field"><span aria-hidden="true">›</span><input id="palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to…" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"><kbd>esc</kbd></div>
-      <ul id="palette-list" class="palette-list" role="listbox"></ul>
-    </form>
-  </dialog>
   <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
