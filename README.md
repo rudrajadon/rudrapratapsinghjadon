@@ -31,9 +31,9 @@ DNS at GoDaddy: `A @ 216.198.79.1` and `CNAME www e53058420ea95de6.vercel-dns-01
 
 ## Edit the portfolio
 
-- `index.html` holds all content: hero, numbers, project model cards, experience, lab repos, stack, about and contact.
+- `index.html` holds all content: intro, selected work, experience, highlights, more projects, stack and contact.
 - `styles.css` holds the design tokens (top of the file), layout and animation.
-- `main.js` drives the hero neural network, the project visuals, the command menu (Ctrl/⌘ K or `/`) and scroll effects.
+- `main.js` handles copy email, the phone stack toggle and the side-art fade.
 - `assets/` holds photos, self-hosted fonts, the social preview image and the resume PDF.
 
 To replace the resume, overwrite `assets/rudra-jadon-resume.pdf`. If you change the hero photo, regenerate `assets/og-image.png` (1200 × 630) so link previews match.

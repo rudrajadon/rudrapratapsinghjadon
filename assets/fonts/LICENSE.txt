@@ -1,3 +1,7 @@
 Geist and Geist Mono (c) 2023 Vercel, in collaboration with basement.studio.
 Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
 Files are the variable woff2 builds from the geist npm package.
+
+Shippori Mincho (c) 2021 The Shippori Mincho Project Authors (https://github.com/fontdasu/ShipporiMincho)
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+shippori-mincho-600.woff2 is the Latin subset from the @fontsource/shippori-mincho npm package.
