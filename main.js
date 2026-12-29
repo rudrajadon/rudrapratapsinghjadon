@@ -1,30 +1,46 @@
-// Small enhancements only: copy email with a toast.
+// Email: every email link and button copies the address and says so, because a
+// mailto: link silently does nothing when the visitor has no mail app set up.
 (() => {
   const toast = document.querySelector('.toast');
   let timer;
-  const show = (msg) => {
+  const show = (msg, email) => {
     if (!toast) return;
     toast.textContent = msg;
+    const link = document.createElement('a');
+    link.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Write in Gmail ↗';
+    toast.append(link);
     toast.classList.add('show');
     clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('show'), 1800);
+    timer = setTimeout(() => toast.classList.remove('show'), 6000);
+  };
+
+  const copy = async (email) => {
+    try {
+      await navigator.clipboard.writeText(email);
+      show('Email copied', email);
+      return true;
+    } catch {
+      show(email, email);
+      return false;
+    }
   };
 
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const value = btn.getAttribute('data-copy');
       const label = btn.querySelector('[data-copy-label]');
-      try {
-        await navigator.clipboard.writeText(value);
-        show('Email copied');
-        if (label) {
-          label.textContent = 'Copied';
-          setTimeout(() => { label.textContent = 'Copy email'; }, 1800);
-        }
-      } catch {
-        window.location.href = `mailto:${value}`;
+      if (await copy(btn.getAttribute('data-copy')) && label) {
+        label.textContent = 'Copied';
+        setTimeout(() => { label.textContent = 'Copy email'; }, 1800);
       }
     });
+  });
+
+  // The mail app still opens where there is one.
+  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+    a.addEventListener('click', () => { copy(a.getAttribute('href').slice(7)); });
   });
 })();
 
