@@ -298,10 +298,12 @@ body::before {
   transform: translate(-50%, 12px);
   background: var(--text); color: #fff;
   font-size: 13px; padding: 8px 14px; border-radius: 999px;
-  opacity: 0; pointer-events: none;
-  transition: opacity .25s ease, transform .25s ease;
+  z-index: 5; white-space: nowrap;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+.toast a { margin-left: 12px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Entrance: soft, staggered fade */
 .js .page > * {
