@@ -35,6 +35,5 @@ DNS at GoDaddy: `A @ 216.198.79.1` and `CNAME www e53058420ea95de6.vercel-dns-01
 - `styles.css` holds the design tokens (top of the file), layout and animation.
 - `main.js` handles copy email, the phone stack toggle and the side-art fade.
 - `assets/` holds photos, self-hosted fonts, the social preview image and the resume PDF.
-- The portrait at the top is layered: `assets/art/print-sky.svg`, the cut-out photo, then `assets/art/print-waves.svg`.
 
 To replace the resume, overwrite `assets/rudra-jadon-resume.pdf`. If you change the hero photo, regenerate `assets/og-image.png` (1200 × 630) so link previews match.
